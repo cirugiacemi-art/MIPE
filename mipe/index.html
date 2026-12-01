@@ -11,10 +11,10 @@
     :root {
       --bg-obsidian: #05070c;
       --bg-velvet: #0b101b;
-      --card-bg: rgba(13, 19, 32, 0.78);
+      --card-bg: rgba(13, 19, 32, 0.76);
       --card-clear: rgba(13, 19, 32, 0.24);
       --line-fine: rgba(226, 232, 240, 0.16);
-      --line-gala: rgba(125, 211, 252, 0.36);
+      --line-gala: rgba(125, 211, 252, 0.45);
       --sapphire: #38bdf8;
       --silver: #e2e8f0;
       --ivory: #f8fafc;
@@ -30,10 +30,27 @@
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       color: var(--ivory);
       background:
-        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(56, 189, 248, 0.11), transparent 70%),
-        radial-gradient(ellipse 60% 45% at 85% 90%, rgba(30, 64, 175, 0.14), transparent 72%),
+        radial-gradient(ellipse 75% 48% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 72%),
+        radial-gradient(ellipse 60% 45% at 85% 90%, rgba(30, 64, 175, 0.18), transparent 74%),
         linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-velvet) 100%);
       overflow-x: hidden;
+    }
+
+    /* Resplandor ambiental suave que respira */
+    .ambient-aura {
+      position: fixed;
+      inset: -15%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.11), transparent 42%),
+        radial-gradient(circle at 75% 70%, rgba(125, 211, 252, 0.08), transparent 45%);
+      animation: auraBreathe 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes auraBreathe {
+      0% { transform: scale(0.98) translate3d(0, 0, 0); opacity: 0.75; }
+      100% { transform: scale(1.04) translate3d(1.5%, -1.5%, 0); opacity: 1; }
     }
 
     .gala-veil {
@@ -47,6 +64,15 @@
       background-size: 64px 64px;
     }
 
+    #gala-dust {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     /* SOBRE DE GALA AL ENTRAR */
     .gala-envelope-layer {
       position: fixed;
@@ -56,7 +82,7 @@
       place-items: center;
       padding: 24px;
       background: radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.95), #030509 80%);
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
 
     .gala-envelope-layer.is-dismissed {
@@ -69,6 +95,12 @@
       width: 100%;
       max-width: 410px;
       text-align: center;
+      animation: envelopeFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     .gala-envelope {
@@ -77,20 +109,21 @@
       aspect-ratio: 16 / 10.2;
       border-radius: 14px;
       background: linear-gradient(160deg, #111a2e, #070b14);
-      border: 1px solid rgba(226, 232, 240, 0.34);
+      border: 1px solid rgba(226, 232, 240, 0.36);
       box-shadow:
         0 28px 70px rgba(0, 0, 0, 0.8),
-        0 0 0 1px rgba(56, 189, 248, 0.14) inset;
+        0 0 0 1px rgba(56, 189, 248, 0.16) inset;
       cursor: pointer;
+      perspective: 900px;
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .gala-envelope:hover {
       transform: translateY(-4px);
-      border-color: rgba(125, 211, 252, 0.65);
+      border-color: rgba(125, 211, 252, 0.72);
       box-shadow:
         0 32px 76px rgba(0, 0, 0, 0.88),
-        0 0 36px rgba(56, 189, 248, 0.16);
+        0 0 40px rgba(56, 189, 248, 0.2);
     }
 
     .gala-flap {
@@ -99,9 +132,9 @@
       height: 55%;
       background: linear-gradient(180deg, #182540, #0c1324);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-top: 1px solid rgba(248, 250, 252, 0.16);
+      border-top: 1px solid rgba(248, 250, 252, 0.18);
       transform-origin: top center;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 3;
     }
 
@@ -118,14 +151,20 @@
       padding: 8px 18px;
       border-radius: 999px;
       background: #080d18;
-      border: 1px solid rgba(125, 211, 252, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.75);
       color: var(--ivory);
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.25);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .gala-envelope.is-open .gala-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.9);
     }
 
     .gala-envelope-inside {
@@ -166,6 +205,12 @@
       font-size: 0.8rem;
       letter-spacing: 0.1em;
       color: var(--muted);
+      animation: hintPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
     }
 
     /* CONTENEDOR PRINCIPAL EN 3 COLUMNAS */
@@ -196,6 +241,24 @@
       gap: 24px;
     }
 
+    /* Entrada escalonada sutil de paneles */
+    .gala-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .gala-main.is-ready .gala-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gala-main.is-ready .gala-col:nth-child(1) .gala-reveal { transition-delay: 0.08s; }
+    .gala-main.is-ready .gala-col:nth-child(2) .gala-reveal:nth-child(1) { transition-delay: 0.14s; }
+    .gala-main.is-ready .gala-col:nth-child(2) .gala-reveal:nth-child(2) { transition-delay: 0.22s; }
+    .gala-main.is-ready .gala-col:nth-child(3) .gala-reveal:nth-child(1) { transition-delay: 0.18s; }
+    .gala-main.is-ready .gala-col:nth-child(3) .gala-reveal:nth-child(2) { transition-delay: 0.26s; }
+
     .gala-panel {
       position: relative;
       border-radius: 16px;
@@ -204,22 +267,39 @@
       border: 1px solid var(--line-fine);
       backdrop-filter: blur(14px);
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
-      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    /* Línea superior luminosa sutil */
+    .gala-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.55), transparent);
+      opacity: 0.55;
+      transition: opacity 0.3s ease;
     }
 
     .gala-panel:hover {
       border-color: var(--line-gala);
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6), 0 0 28px rgba(56, 189, 248, 0.08);
+      box-shadow: 0 28px 62px rgba(0, 0, 0, 0.62), 0 0 32px rgba(56, 189, 248, 0.11);
+    }
+
+    .gala-panel:hover::before {
+      opacity: 1;
     }
 
     /* CONTENEDOR TRANSPARENTE CENTRAL PARA IMAGEN DE TÍTULO */
     .title-transparent-frame {
+      position: relative;
       border-radius: 16px;
       padding: 20px;
       background: var(--card-clear);
-      border: 1px solid rgba(226, 232, 240, 0.26);
-      backdrop-filter: blur(5px);
+      border: 1px solid rgba(226, 232, 240, 0.28);
+      backdrop-filter: blur(6px);
       text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .title-canvas {
@@ -235,16 +315,18 @@
       max-height: 200px;
       object-fit: contain;
       border-radius: 10px;
+      filter: drop-shadow(0 8px 24px rgba(56, 189, 248, 0.18));
     }
 
     .title-editorial h1 {
       margin: 0;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      font-size: clamp(1.95rem, 3.2vw, 2.7rem);
       font-weight: 700;
       letter-spacing: 0.06em;
       line-height: 1.05;
       color: var(--ivory);
+      text-shadow: 0 6px 28px rgba(56, 189, 248, 0.22);
     }
 
     .title-editorial .subtitle-gala {
@@ -292,7 +374,7 @@
 
     .hairline {
       height: 1px;
-      background: var(--line-fine);
+      background: linear-gradient(90deg, transparent, var(--line-fine), transparent);
       margin: 16px 0;
     }
 
@@ -307,19 +389,31 @@
     .timer-box {
       padding: 14px 6px;
       border-radius: 12px;
-      background: rgba(5, 7, 12, 0.72);
+      background: rgba(5, 7, 12, 0.74);
       border: 1px solid rgba(226, 232, 240, 0.18);
       text-align: center;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .timer-box:hover {
+      border-color: rgba(125, 211, 252, 0.45);
+      transform: translateY(-2px);
     }
 
     .timer-box .num {
       display: block;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.7rem;
+      font-size: 1.72rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--ivory);
       line-height: 1.1;
+      transition: transform 0.2s ease;
+    }
+
+    .timer-box .num.tick-bump {
+      transform: scale(1.06);
+      color: #e0f2fe;
     }
 
     .timer-box .unit {
@@ -352,13 +446,18 @@
       letter-spacing: 0.03em;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .gala-btn:hover {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(125, 211, 252, 0.55);
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(125, 211, 252, 0.62);
       transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .gala-btn:active {
+      transform: translateY(0) scale(0.98);
     }
 
     .gala-btn.compact {
@@ -396,6 +495,12 @@
       background: #060911;
       aspect-ratio: 4 / 3;
       cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--line-gala);
+      transform: translateY(-2px);
     }
 
     .gallery-card img {
@@ -403,11 +508,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
+      transition: transform 0.38s ease;
     }
 
     .gallery-card:hover img {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
     .gallery-cap {
@@ -417,7 +522,7 @@
       padding: 6px 8px;
       font-size: 0.72rem;
       color: var(--ivory);
-      background: linear-gradient(180deg, transparent, rgba(5, 7, 12, 0.9));
+      background: linear-gradient(180deg, transparent, rgba(5, 7, 12, 0.92));
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -441,11 +546,12 @@
       font-size: 0.85rem;
       color: var(--silver);
       cursor: pointer;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .check-item:hover {
-      border-color: rgba(125, 211, 252, 0.35);
+      border-color: rgba(125, 211, 252, 0.38);
+      background: rgba(15, 23, 42, 0.65);
     }
 
     .check-item input {
@@ -503,10 +609,17 @@
       color: var(--ivory);
       cursor: pointer;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .gala-reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="ambient-aura" aria-hidden="true"></div>
   <div class="gala-veil" aria-hidden="true"></div>
+  <canvas id="gala-dust" aria-hidden="true"></canvas>
 
   <!-- SOBRE DE GALA AL ENTRAR -->
   <div class="gala-envelope-layer" id="gala-envelope-layer">
@@ -525,38 +638,40 @@
   </div>
 
   <!-- 3 COLUMNAS DE GALA -->
-  <main class="gala-main">
+  <main class="gala-main is-ready" id="gala-main">
     <div class="gala-grid">
 
       <!-- IZQUIERDA: LUGAR -->
-      <section class="gala-panel">
-        <div class="kicker">Ubicación</div>
-        <h2>Lugar del Evento</h2>
-        <p><strong style="color:#f8fafc;">Palapa la Victoria</strong></p>
-        <p class="note-text">Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.</p>
+      <div class="gala-col">
+        <section class="gala-panel gala-reveal">
+          <div class="kicker">Ubicación</div>
+          <h2>Lugar del Evento</h2>
+          <p><strong style="color:#f8fafc;">Palapa la Victoria</strong></p>
+          <p class="note-text">Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.</p>
 
-        <div class="actions-row">
-          <a class="gala-btn" href="https://maps.app.goo.gl/PdgS3na66izhJSx48" target="_blank" rel="noopener">Abrir en Maps</a>
-          <button type="button" class="gala-btn" id="btn-copy-dir">Copiar dirección</button>
-          <label class="gala-btn" for="file-place">Subir foto del lugar</label>
-          <input type="file" id="file-place" accept="image/*" hidden />
-        </div>
+          <div class="actions-row">
+            <a class="gala-btn" href="https://maps.app.goo.gl/PdgS3na66izhJSx48" target="_blank" rel="noopener">Abrir en Maps</a>
+            <button type="button" class="gala-btn" id="btn-copy-dir">Copiar dirección</button>
+            <label class="gala-btn" for="file-place">Subir foto del lugar</label>
+            <input type="file" id="file-place" accept="image/*" hidden />
+          </div>
 
-        <div class="map-frame">
-          <iframe
-            title="Mapa Palapa la Victoria Villahermosa"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Palapa+la+Victoria,+Calle+20+de+Noviembre,+Plutarco+Elias+Calles,+86170+Villahermosa,+Tab.&output=embed">
-          </iframe>
-        </div>
+          <div class="map-frame">
+            <iframe
+              title="Mapa Palapa la Victoria Villahermosa"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Palapa+la+Victoria,+Calle+20+de+Noviembre,+Plutarco+Elias+Calles,+86170+Villahermosa,+Tab.&output=embed">
+            </iframe>
+          </div>
 
-        <div class="gallery-grid" id="grid-place"></div>
-      </section>
+          <div class="gallery-grid" id="grid-place"></div>
+        </section>
+      </div>
 
       <!-- CENTRO: CONTENEDOR TRANSPARENTE DE TÍTULO + CONTADOR -->
       <div class="gala-col">
-        <div class="title-transparent-frame">
+        <div class="title-transparent-frame gala-reveal">
           <div class="title-canvas">
             <img id="gala-title-img" src="img/titulo-mipeton.png" alt="MIPETÓN ISSET · La Última Guardia" style="display:none;" />
             <div class="title-editorial" id="gala-title-fallback">
@@ -570,9 +685,9 @@
           </div>
         </div>
 
-        <section class="gala-panel" style="text-align:center;">
+        <section class="gala-panel gala-reveal" style="text-align:center;">
           <div class="kicker">Noche de Gala</div>
-          <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:700;color:#f8fafc;margin-bottom:2px;">
+          <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.58rem;font-weight:700;color:#f8fafc;margin-bottom:2px;">
             Sábado 09 de Enero de 2027
           </p>
           <p class="note-text">Cuenta regresiva</p>
@@ -595,7 +710,7 @@
 
       <!-- DERECHA: DRESS CODE + LLEVA TU CONSUMO -->
       <div class="gala-col">
-        <section class="gala-panel">
+        <section class="gala-panel gala-reveal">
           <div class="kicker">Etiqueta</div>
           <h2>
             <span>Dress Code</span>
@@ -608,7 +723,7 @@
           <div class="gallery-grid" id="grid-dress"></div>
         </section>
 
-        <section class="gala-panel">
+        <section class="gala-panel gala-reveal">
           <div class="kicker">Hospitalidad</div>
           <h2>Lleva tu Consumo</h2>
           <p>
@@ -638,10 +753,15 @@
   <script>
     const envLayer = document.getElementById("gala-envelope-layer");
     const envCard = document.getElementById("gala-envelope");
+    const mainEl = document.getElementById("gala-main");
 
     function openGalaEnvelope() {
+      mainEl.classList.remove("is-ready");
       envCard.classList.add("is-open");
-      setTimeout(() => envLayer.classList.add("is-dismissed"), 450);
+      setTimeout(() => {
+        envLayer.classList.add("is-dismissed");
+        requestAnimationFrame(() => mainEl.classList.add("is-ready"));
+      }, 460);
     }
     envCard.addEventListener("click", openGalaEnvelope);
     envCard.addEventListener("keydown", (e) => {
@@ -780,12 +900,29 @@
     mountGallery("gala_mipeton_dress_v1", document.getElementById("grid-dress"), document.getElementById("file-dress"), "Dress Code");
 
     const galaTarget = new Date("2027-01-09T20:00:00-06:00").getTime();
+    let prevSec = "";
+    function setUnit(id, val, bump = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.textContent !== val) {
+        el.textContent = val;
+        if (bump) {
+          el.classList.remove("tick-bump");
+          void el.offsetWidth;
+          el.classList.add("tick-bump");
+          setTimeout(() => el.classList.remove("tick-bump"), 220);
+        }
+      }
+    }
+
     function runCountdown() {
       const diff = Math.max(0, galaTarget - Date.now());
-      document.getElementById("t-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("t-hrs").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-      document.getElementById("t-min").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-      document.getElementById("t-sec").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      const sec = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      setUnit("t-days", String(Math.floor(diff / 86400000)).padStart(2, "0"));
+      setUnit("t-hrs", String(Math.floor((diff / 3600000) % 24)).padStart(2, "0"));
+      setUnit("t-min", String(Math.floor((diff / 60000) % 60)).padStart(2, "0"));
+      setUnit("t-sec", sec, prevSec !== "" && prevSec !== sec);
+      prevSec = sec;
     }
     runCountdown();
     setInterval(runCountdown, 1000);
@@ -834,6 +971,52 @@
       a.click();
       URL.revokeObjectURL(url);
     });
+
+    // Destellos de gala muy sutiles en canvas
+    const dustCanvas = document.getElementById("gala-dust");
+    const dustCtx = dustCanvas.getContext("2d");
+    let dw, dh, specks;
+
+    function setupDust() {
+      dw = dustCanvas.width = window.innerWidth;
+      dh = dustCanvas.height = window.innerHeight;
+      const colors = ["#e0f2fe", "#7dd3fc", "#38bdf8"];
+      specks = Array.from({ length: 26 }, () => ({
+        x: Math.random() * dw,
+        y: Math.random() * dh,
+        r: 0.9 + Math.random() * 1.9,
+        vy: -0.18 - Math.random() * 0.35,
+        vx: (Math.random() - 0.5) * 0.22,
+        phase: Math.random() * Math.PI * 2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+    }
+
+    window.addEventListener("resize", setupDust);
+    setupDust();
+
+    function drawDust() {
+      dustCtx.clearRect(0, 0, dw, dh);
+      for (const s of specks) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.phase += 0.025;
+        if (s.y < -12) { s.y = dh + 12; s.x = Math.random() * dw; }
+        if (s.x < -12) s.x = dw + 12;
+        if (s.x > dw + 12) s.x = -12;
+
+        const alpha = 0.14 + (Math.sin(s.phase) + 1) * 0.16;
+        dustCtx.save();
+        dustCtx.globalAlpha = alpha;
+        dustCtx.fillStyle = s.color;
+        dustCtx.beginPath();
+        dustCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        dustCtx.fill();
+        dustCtx.restore();
+      }
+      requestAnimationFrame(drawDust);
+    }
+    drawDust();
   </script>
 </body>
 </html>
