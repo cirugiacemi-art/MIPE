@@ -6,36 +6,47 @@
   <title>MIPETÓN ISSET · La Última Guardia</title>
   <style>
     :root {
-      --bg-void: #030712;
-      --bg-abyss: #071326;
-      --neon-cyan: #22d3ee;
-      --neon-blue: #3b82f6;
-      --ice-white: #f0f9ff;
-      --glass: rgba(6, 18, 38, 0.78);
-      --glass-border: rgba(34, 211, 238, 0.32);
-      --text-main: #f8fafc;
-      --text-soft: #bae6fd;
+      --bg-dark: #02050d;
+      --bg-mid: #061329;
+      --cyan: #22d3ee;
+      --cyan-bright: #a5f3fc;
+      --blue: #2563eb;
+      --blue-glow: #38bdf8;
+      --white: #f8fafc;
+      --glass-bg: rgba(7, 19, 41, 0.72);
+      --glass-clear: rgba(8, 24, 52, 0.28);
+      --border-neon: rgba(34, 211, 238, 0.55);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text-main);
+      color: var(--white);
       background:
-        radial-gradient(circle at 50% 12%, rgba(34, 211, 238, 0.22), transparent 42%),
-        radial-gradient(circle at 15% 75%, rgba(59, 130, 246, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 70%, rgba(14, 165, 233, 0.18), transparent 45%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-abyss) 55%, #020617 100%);
+        radial-gradient(circle at 50% 8%, rgba(34, 211, 238, 0.28), transparent 42%),
+        radial-gradient(circle at 12% 72%, rgba(37, 99, 235, 0.28), transparent 46%),
+        radial-gradient(circle at 88% 72%, rgba(14, 165, 233, 0.24), transparent 46%),
+        linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-mid) 52%, #020617 100%);
       overflow-x: hidden;
     }
 
-    /* Rayos de escenario / festival animadas */
-    .stage-beams {
+    /* Patrón sutil de grabado maya + haces de festival */
+    .maya-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.14;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(34, 211, 238, 0.28) 0 2px, transparent 2px 14px),
+        repeating-linear-gradient(-45deg, rgba(56, 189, 248, 0.24) 0 2px, transparent 2px 14px);
+    }
+
+    .festival-lights {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -43,27 +54,26 @@
       overflow: hidden;
     }
 
-    .beam {
+    .ray {
       position: absolute;
-      top: -20%;
-      width: 24vw;
-      height: 140vh;
-      background: linear-gradient(180deg, rgba(34, 211, 238, 0.16), rgba(59, 130, 246, 0.03) 65%, transparent);
+      top: -15%;
+      width: 26vw;
+      height: 135vh;
+      background: linear-gradient(180deg, rgba(165, 243, 252, 0.22), rgba(37, 99, 235, 0.04) 70%, transparent);
       filter: blur(18px);
-      transform-origin: top center;
-      animation: sweepBeam 8s ease-in-out infinite alternate;
+      animation: raySweep 7.5s ease-in-out infinite alternate;
     }
 
-    .beam.b1 { left: 12%; transform: rotate(-18deg); animation-delay: 0s; }
-    .beam.b2 { left: 45%; transform: rotate(6deg); animation-delay: -2.5s; }
-    .beam.b3 { left: 76%; transform: rotate(20deg); animation-delay: -5s; }
+    .ray.r1 { left: 8%; transform: rotate(-18deg); }
+    .ray.r2 { left: 42%; transform: rotate(4deg); animation-delay: -2.4s; }
+    .ray.r3 { left: 74%; transform: rotate(18deg); animation-delay: -4.8s; }
 
-    @keyframes sweepBeam {
-      0% { opacity: 0.35; transform: rotate(-16deg) scaleX(0.9); }
-      100% { opacity: 0.85; transform: rotate(16deg) scaleX(1.15); }
+    @keyframes raySweep {
+      0% { opacity: 0.35; transform: rotate(-16deg) scaleX(0.92); }
+      100% { opacity: 0.9; transform: rotate(16deg) scaleX(1.12); }
     }
 
-    #festival-canvas {
+    #spark-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -72,643 +82,845 @@
       z-index: 1;
     }
 
-    /* Splash de entrada tipo festival */
-    .splash {
+    /* Palmeras decorativas laterales */
+    .palm-decor {
       position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.24), rgba(3, 7, 18, 0.97) 68%);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      bottom: -8px;
+      width: 150px;
+      height: 220px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.36;
+      filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.45));
     }
 
-    .splash.hide {
+    .palm-left { left: -12px; transform: scaleX(1); }
+    .palm-right { right: -12px; transform: scaleX(-1); }
+
+    /* SOBRE DE CARTA AL ENTRAR */
+    .envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.22), rgba(2, 5, 13, 0.96) 72%);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .envelope-screen.opened {
       opacity: 0;
-      transform: scale(1.08);
+      visibility: hidden;
       pointer-events: none;
     }
 
-    .splash-card {
+    .envelope-wrap {
       text-align: center;
-      max-width: 440px;
+      max-width: 420px;
       width: 100%;
-      padding: 28px 22px;
-      border-radius: 26px;
-      background: rgba(5, 15, 32, 0.85);
-      border: 1.5px solid rgba(34, 211, 238, 0.55);
+    }
+
+    .envelope-hint {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+      animation: pulseText 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.65; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #0b2447, #051124);
+      border: 2px solid var(--cyan);
       box-shadow:
-        0 0 35px rgba(34, 211, 238, 0.25),
-        inset 0 0 24px rgba(59, 130, 246, 0.14);
-      animation: splashPop 0.8s cubic-bezier(0.22, 1.35, 0.36, 1);
-    }
-
-    @keyframes splashPop {
-      0% { opacity: 0; transform: translateY(28px) scale(0.86); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .festival-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ice-white);
-      background: linear-gradient(90deg, rgba(2, 132, 199, 0.35), rgba(34, 211, 238, 0.25));
-      border: 1px solid rgba(125, 211, 252, 0.55);
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.3);
-    }
-
-    .neon-title {
-      margin: 14px 0 6px;
-      font-size: clamp(2rem, 8vw, 3.1rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1.02;
-      color: #ffffff;
-      text-shadow:
-        0 0 10px rgba(34, 211, 238, 0.85),
-        0 0 26px rgba(59, 130, 246, 0.65),
-        0 4px 18px rgba(0, 0, 0, 0.9);
-    }
-
-    .sub-guardia {
-      font-size: clamp(0.95rem, 3.8vw, 1.25rem);
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #67e8f9;
-      margin-bottom: 14px;
-    }
-
-    .btn-enter {
-      margin-top: 14px;
-      width: 100%;
-      padding: 15px 24px;
-      border: none;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #030712;
-      background: linear-gradient(90deg, #67e8f9, #38bdf8, #ffffff);
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.65);
+        0 0 32px rgba(34, 211, 238, 0.45),
+        inset 0 0 24px rgba(56, 189, 248, 0.25);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      animation: pulseGlow 2.2s infinite ease-in-out;
+      overflow: visible;
+      transition: transform 0.25s ease;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.55); }
-      50% { box-shadow: 0 0 34px rgba(125, 211, 252, 0.95); }
+    .envelope:hover {
+      transform: translateY(-4px) scale(1.015);
     }
 
-    .btn-enter:hover {
-      transform: translateY(-2px) scale(1.02);
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 56%;
+      background: linear-gradient(180deg, #103566, #081c38);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 2px solid var(--cyan-bright);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1.25, 0.36, 1);
+      z-index: 3;
     }
 
-    /* Contenedor principal */
-    .container {
+    .envelope.is-opening .envelope-flap {
+      transform: rotateX(175deg);
+    }
+
+    .envelope-seal {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #22d3ee);
+      color: #020617;
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 2px solid var(--white);
+      box-shadow: 0 0 20px rgba(165, 243, 252, 0.85);
+    }
+
+    .envelope-letter-preview {
       position: relative;
       z-index: 2;
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 26px 16px 72px;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 4px;
     }
 
-    .panel {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      padding: 22px;
+    /* LAYOUT PRINCIPAL EN 3 COLUMNAS */
+    .stage-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    .three-cols {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .three-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PLACAS BRILLANTES ESTILO GUARDIAS PERRITO 2 */
+    .gloss-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 20px;
+      background: var(--glass-bg);
+      border: 1.5px solid var(--border-neon);
       backdrop-filter: blur(14px);
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        0 14px 36px rgba(0, 0, 0, 0.6),
+        0 0 22px rgba(34, 211, 238, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .panel:hover {
-      border-color: rgba(103, 232, 249, 0.75);
+    /* Brillo superior tipo placa metálica / neón */
+    .gloss-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(34, 211, 238, 0.03) 70%, transparent);
+      pointer-events: none;
+    }
+
+    /* Cenefa / columna de grabado maya superior e inferior */
+    .maya-border {
+      height: 8px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--cyan) 0 10px,
+        #0c4a6e 10px 14px,
+        var(--white) 14px 18px,
+        #0c4a6e 18px 22px
+      );
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+    }
+
+    .gloss-card:hover {
+      border-color: var(--cyan-bright);
       box-shadow:
-        0 20px 46px rgba(0, 0, 0, 0.65),
-        0 0 24px rgba(34, 211, 238, 0.2);
+        0 18px 42px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(34, 211, 238, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px) scale(0.98);
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .date-banner {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 16px;
-      background: linear-gradient(90deg, rgba(2, 132, 199, 0.28), rgba(34, 211, 238, 0.16), rgba(2, 132, 199, 0.28));
-      border: 1px solid rgba(103, 232, 249, 0.45);
+    /* CONTENEDOR TRANSPARENTE CENTRAL PARA IMAGEN DE TÍTULO */
+    .title-transparent-box {
+      background: var(--glass-clear);
+      border: 1.5px dashed rgba(165, 243, 252, 0.65);
+      border-radius: 20px;
+      padding: 16px;
       text-align: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: #ffffff;
-      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.22);
+      margin-bottom: 16px;
     }
 
-    .countdown {
+    .title-img-frame {
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      padding: 8px;
+      background: transparent;
+    }
+
+    .title-img-frame img {
+      max-width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 12px;
+      filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.65));
+    }
+
+    .fallback-title-text h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-shadow: 0 0 14px var(--cyan), 0 0 28px var(--blue);
+    }
+
+    .fallback-title-text .sub {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--cyan-bright);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* PLACAS DEL CONTADOR ESTILO GUARDIAS */
+    .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .cd-cell {
-      background: rgba(3, 7, 18, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
+    .guard-plate {
+      position: relative;
       padding: 12px 6px;
+      border-radius: 14px;
       text-align: center;
+      background: linear-gradient(165deg, rgba(14, 165, 233, 0.34), rgba(6, 18, 42, 0.92));
+      border: 1.5px solid rgba(165, 243, 252, 0.65);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.5),
+        0 0 14px rgba(34, 211, 238, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
-    .cd-num {
+    .guard-plate .num {
       display: block;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 900;
-      color: #67e8f9;
-      text-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      color: var(--white);
+      text-shadow: 0 0 12px var(--cyan);
     }
 
-    .cd-lbl {
-      font-size: 0.7rem;
-      color: var(--text-soft);
-      text-transform: uppercase;
+    .guard-plate .lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
       letter-spacing: 0.08em;
+      color: var(--cyan-bright);
+      text-transform: uppercase;
     }
 
     h2 {
       margin: 0 0 10px;
-      font-size: 1.22rem;
-      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--white);
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
 
     p {
       margin: 6px 0;
-      color: var(--text-soft);
-      line-height: 1.52;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      line-height: 1.45;
     }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .btn-action {
-      padding: 10px 15px;
-      border-radius: 12px;
-      border: 1px solid rgba(103, 232, 249, 0.45);
-      background: rgba(14, 165, 233, 0.16);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.88rem;
+    .neon-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(165, 243, 252, 0.6);
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.45), rgba(34, 211, 238, 0.2));
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.8rem;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
+      transition: transform 0.15s ease, filter 0.2s ease;
     }
 
-    .btn-action:hover {
+    .neon-btn:hover {
       transform: translateY(-2px);
-      background: rgba(34, 211, 238, 0.28);
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.3);
+      filter: brightness(1.18);
     }
 
-    /* Galería de imágenes para Dress Code */
-    .dress-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .dress-thumb {
-      position: relative;
+    .map-box {
+      margin-top: 12px;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(103, 232, 249, 0.38);
-      background: rgba(2, 6, 23, 0.8);
-      aspect-ratio: 4 / 5;
+      border: 1px solid rgba(165, 243, 252, 0.45);
+      background: rgba(2, 6, 23, 0.85);
+    }
+
+    .map-box iframe {
+      display: block;
+      width: 100%;
+      height: 185px;
+      border: 0;
+    }
+
+    /* Galerías de fotos (Lugar y Dress Code) estilo álbum */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .photo-tile {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(165, 243, 252, 0.48);
+      background: rgba(2, 6, 23, 0.85);
+      aspect-ratio: 4 / 3;
       cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .dress-thumb:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 10px 24px rgba(34, 211, 238, 0.28);
-    }
-
-    .dress-thumb img {
+    .photo-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .dress-caption {
+    .photo-cap {
       position: absolute;
       inset-x: 0;
       bottom: 0;
-      padding: 8px 10px;
-      font-size: 0.76rem;
+      padding: 5px 8px;
+      font-size: 0.7rem;
       font-weight: 700;
-      color: #ffffff;
       background: linear-gradient(180deg, transparent, rgba(2, 6, 23, 0.92));
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Modal / Lightbox para ver grande las imágenes del Dress Code */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      display: none;
-      place-items: center;
-      padding: 20px;
-      background: rgba(2, 6, 23, 0.9);
-      backdrop-filter: blur(8px);
-    }
-
-    .lightbox.open { display: grid; }
-
-    .lightbox-box {
-      position: relative;
-      max-width: 520px;
-      width: 100%;
-      background: #071326;
-      border: 1px solid rgba(103, 232, 249, 0.55);
-      border-radius: 20px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .lightbox-box img {
-      width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      border-radius: 14px;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(3, 7, 18, 0.85);
-      color: #ffffff;
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Checklist de consumo */
     .byob-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
-    .byob-item {
+    .byob-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(125, 211, 252, 0.16);
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(165, 243, 252, 0.25);
+      font-size: 0.84rem;
       cursor: pointer;
-      user-select: none;
-      transition: transform 0.14s ease, background 0.2s ease;
     }
 
-    .byob-item:active { transform: scale(0.98); }
-    .byob-item input { accent-color: var(--neon-cyan); transform: scale(1.2); }
-    .byob-item.checked span { text-decoration: line-through; opacity: 0.6; }
+    .byob-row input { accent-color: var(--cyan); transform: scale(1.15); }
+    .byob-row.done span { text-decoration: line-through; opacity: 0.6; }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
+    /* Visor grande tipo álbum */
+    .modal-view {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-view.open { display: grid; }
+
+    .modal-card {
+      position: relative;
+      max-width: 560px;
+      width: 100%;
+      background: #071329;
+      border: 1.5px solid var(--cyan);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.35);
+    }
+
+    .modal-card img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .modal-x {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--white);
+      background: rgba(2, 6, 23, 0.85);
+      color: var(--white);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="stage-beams" aria-hidden="true">
-    <div class="beam b1"></div>
-    <div class="beam b2"></div>
-    <div class="beam b3"></div>
+  <div class="maya-overlay" aria-hidden="true"></div>
+  <div class="festival-lights" aria-hidden="true">
+    <div class="ray r1"></div>
+    <div class="ray r2"></div>
+    <div class="ray r3"></div>
   </div>
-  <canvas id="festival-canvas"></canvas>
+  <canvas id="spark-canvas"></canvas>
 
-  <!-- Entrada dinámica al abrir el QR -->
-  <div class="splash" id="splash">
-    <div class="splash-card">
-      <div class="festival-tag">⚡ Festival · Cohorte ISSET</div>
-      <h1 class="neon-title">MIPETÓN ISSET</h1>
-      <div class="sub-guardia">La Última Guardia</div>
-      <p>09 de Enero · 2027 — Palapa la Victoria, Villahermosa, Tab.</p>
-      <button class="btn-enter" id="enter-btn">✦ Entrar a la invitación</button>
+  <!-- Palmeras estilo flyer -->
+  <svg class="palm-decor palm-left" viewBox="0 0 140 220" fill="none" aria-hidden="true">
+    <path d="M24 218 Q36 135 28 58" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+    <path d="M28 60 Q70 28 118 46 Q74 52 28 60Z" fill="#0284c7" stroke="#a5f3fc" stroke-width="1.5"/>
+    <path d="M28 60 Q76 58 124 88 Q74 78 28 60Z" fill="#0369a1" stroke="#a5f3fc" stroke-width="1.5"/>
+    <path d="M28 60 Q0 24 -26 36 Q2 44 28 60Z" fill="#0284c7" stroke="#a5f3fc" stroke-width="1.5"/>
+    <path d="M28 60 Q64 14 96 14 Q62 28 28 60Z" fill="#38bdf8" stroke="#a5f3fc" stroke-width="1.5"/>
+  </svg>
+  <svg class="palm-decor palm-right" viewBox="0 0 140 220" fill="none" aria-hidden="true">
+    <path d="M24 218 Q36 135 28 58" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+    <path d="M28 60 Q70 28 118 46 Q74 52 28 60Z" fill="#0284c7" stroke="#a5f3fc" stroke-width="1.5"/>
+    <path d="M28 60 Q76 58 124 88 Q74 78 28 60Z" fill="#0369a1" stroke="#a5f3fc" stroke-width="1.5"/>
+    <path d="M28 60 Q0 24 -26 36 Q2 44 28 60Z" fill="#0284c7" stroke="#a5f3fc" stroke-width="1.5"/>
+    <path d="M28 60 Q64 14 96 14 Q62 28 28 60Z" fill="#38bdf8" stroke="#a5f3fc" stroke-width="1.5"/>
+  </svg>
+
+  <!-- SOBRE DE CARTA AL ENTRAR -->
+  <div class="envelope-screen" id="envelope-screen">
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre de invitación">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">✦ Abrir Carta ✦</div>
+        <div class="envelope-letter-preview">
+          <span style="font-size:0.74rem;letter-spacing:0.14em;color:#a5f3fc;font-weight:800;">INVITACIÓN OFICIAL</span>
+          <strong style="font-size:1.35rem;color:#ffffff;text-shadow:0 0 12px #22d3ee;">MIPETÓN ISSET</strong>
+          <span style="font-size:0.85rem;color:#bae6fd;font-weight:700;">LA ÚLTIMA GUARDIA · 09 ENE 2027</span>
+        </div>
+      </div>
+      <div class="envelope-hint">Toca el sobre para abrir tu pase</div>
     </div>
   </div>
 
-  <main class="container">
-    <!-- Portada + Fecha + Cuenta regresiva -->
-    <section class="panel tilt reveal">
-      <div class="festival-tag">⚡ Pase de Acceso · MIPE</div>
-      <h1 class="neon-title" style="margin-top:10px;">MIPETÓN ISSET</h1>
-      <div class="sub-guardia" style="margin-bottom:6px;">La Última Guardia</div>
-      <p>¡Cerramos el internado con toda la actitud de festival!</p>
+  <!-- CONTENIDO PRINCIPAL EN 3 COLUMNAS -->
+  <main class="stage-shell" id="main-content">
+    <div class="three-cols">
 
-      <div class="date-banner">📅 Sábado 09 de Enero de 2027</div>
+      <!-- COLUMNA IZQUIERDA: LUGAR DEL EVENTO + MAPA + FOTOS DEL LUGAR -->
+      <section class="gloss-card tilt">
+        <div class="maya-border"></div>
+        <h2><span>📍 Lugar del Evento</span></h2>
+        <p><strong style="color:#ffffff;">Palapa la Victoria</strong></p>
+        <p>Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.</p>
 
-      <div class="countdown" aria-live="polite">
-        <div class="cd-cell"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Días</span></div>
-        <div class="cd-cell"><span class="cd-num" id="cd-hrs">00</span><span class="cd-lbl">Horas</span></div>
-        <div class="cd-cell"><span class="cd-num" id="cd-min">00</span><span class="cd-lbl">Min</span></div>
-        <div class="cd-cell"><span class="cd-num" id="cd-sec">00</span><span class="cd-lbl">Seg</span></div>
+        <div class="btn-row">
+          <a class="neon-btn" href="https://maps.app.goo.gl/PdgS3na66izhJSx48" target="_blank" rel="noopener">🗺️ Google Maps</a>
+          <button type="button" class="neon-btn" id="btn-copy-addr">📋 Copiar dirección</button>
+          <label class="neon-btn" for="place-photo-input">📷 Subir foto lugar</label>
+          <input type="file" id="place-photo-input" accept="image/*" hidden />
+        </div>
+
+        <!-- Visualización de mapa -->
+        <div class="map-box">
+          <iframe
+            title="Mapa Palapa la Victoria Villahermosa"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Palapa+la+Victoria,+Calle+20+de+Noviembre,+Plutarco+Elias+Calles,+86170+Villahermosa,+Tab.&output=embed">
+          </iframe>
+        </div>
+
+        <!-- Fotos del lugar -->
+        <div class="photo-grid" id="place-gallery"></div>
+      </section>
+
+      <!-- COLUMNA CENTRAL: CONTENEDOR TRANSPARENTE DE TÍTULO + CONTADOR -->
+      <div class="stack-col">
+        <div class="title-transparent-box tilt">
+          <div class="title-img-frame" id="title-container">
+            <!-- Si colocas una imagen de título en img/titulo-mipeton.png (o subes una), se muestra aquí -->
+            <img id="custom-title-img" src="img/titulo-mipeton.png" alt="MIPETÓN ISSET · La Última Guardia" style="display:none;" />
+            <div class="fallback-title-text" id="fallback-title">
+              <h1>MIPETÓN ISSET</h1>
+              <div class="sub">La Última Guardia</div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="justify-content:center;margin-top:8px;">
+            <label class="neon-btn" for="title-img-input">🖼️ Poner imagen de título</label>
+            <input type="file" id="title-img-input" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <section class="gloss-card tilt" style="text-align:center;">
+          <div class="maya-border"></div>
+          <p style="font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;color:#a5f3fc;font-weight:800;">
+            ⚡ Festival · Cohorte ISSET
+          </p>
+          <p style="font-size:1.12rem;font-weight:900;color:#ffffff;margin:6px 0 10px;">
+            🗓️ Sábado 09 de Enero de 2027
+          </p>
+
+          <div class="countdown-grid" aria-live="polite">
+            <div class="guard-plate"><span class="num" id="cd-d">00</span><span class="lbl">Días</span></div>
+            <div class="guard-plate"><span class="num" id="cd-h">00</span><span class="lbl">Hrs</span></div>
+            <div class="guard-plate"><span class="num" id="cd-m">00</span><span class="lbl">Min</span></div>
+            <div class="guard-plate"><span class="num" id="cd-s">00</span><span class="lbl">Seg</span></div>
+          </div>
+
+          <div class="btn-row" style="justify-content:center;margin-top:14px;">
+            <button type="button" class="neon-btn" id="btn-wa">📲 WhatsApp</button>
+            <button type="button" class="neon-btn" id="btn-ics">📅 Calendario</button>
+          </div>
+        </section>
       </div>
 
-      <div class="btn-row">
-        <button class="btn-action" id="share-wa">📲 Compartir por WhatsApp</button>
-        <button class="btn-action" id="add-cal">🗓️ Guardar en calendario</button>
+      <!-- COLUMNA DERECHA: DRESS CODE (CON SUBIDA DE FOTOS) + LLEVA TU CONSUMO -->
+      <div class="stack-col">
+        <section class="gloss-card tilt">
+          <div class="maya-border"></div>
+          <h2>
+            <span>✨ Dress Code</span>
+            <label class="neon-btn" for="dress-photo-input" style="padding:5px 9px;font-size:0.72rem;">+ Foto</label>
+            <input type="file" id="dress-photo-input" accept="image/*" hidden />
+          </h2>
+          <p>
+            Vibra de festival/Coachella en <strong>azul, cian, blanco o negro</strong> con brillos y calzado cómodo. Toca cualquier imagen para verla en grande.
+          </p>
+          <div class="photo-grid" id="dress-gallery"></div>
+        </section>
+
+        <section class="gloss-card tilt">
+          <div class="maya-border"></div>
+          <h2><span>🍻 Lleva tu Consumo</span></h2>
+          <p>
+            Cada quien lleva lo que vaya a consumir y compartir. Marca tu lista para llegar listo:
+          </p>
+          <div class="byob-list" id="byob-list">
+            <label class="byob-row"><input type="checkbox" /> <span>Bebidas de tu elección (con o sin alcohol / agua)</span></label>
+            <label class="byob-row"><input type="checkbox" /> <span>Hielera / hielos (si aplica por grupo)</span></label>
+            <label class="byob-row"><input type="checkbox" /> <span>Botana o snacks para compartir</span></label>
+            <label class="byob-row"><input type="checkbox" /> <span>Vaso / termo, batería portátil e INE</span></label>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <!-- Lugar -->
-    <section class="panel tilt reveal">
-      <h2>📍 Lugar del Evento</h2>
-      <p><strong style="color:#ffffff;">Palapa la Victoria</strong></p>
-      <p>Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.</p>
-      <div class="btn-row">
-        <a class="btn-action" href="https://maps.app.goo.gl/PdgS3na66izhJSx48" target="_blank" rel="noopener">🗺️ Abrir en Google Maps</a>
-        <button class="btn-action" id="copy-loc">📋 Copiar dirección</button>
-      </div>
-    </section>
-
-    <!-- Dress Code con visualización de imágenes -->
-    <section class="panel tilt reveal">
-      <h2>✨ Dress Code</h2>
-      <p id="dress-desc">
-        Vibra de festival en tonos <strong>azul, cian, blanco o negro</strong>, con brillo o estilo cómodo para bailar toda la noche. Toca cualquier imagen para verla en grande.
-      </p>
-
-      <!-- Agrega o cambia aquí las imágenes de referencia del dress code -->
-      <div class="dress-gallery" id="dress-gallery"></div>
-    </section>
-
-    <!-- Lleva tu consumo -->
-    <section class="panel tilt reveal">
-      <h2>🍻 Lleva tu Consumo</h2>
-      <p id="byob-summary">
-        Dinámica <strong>Lleva tu consumo</strong>: cada quien lleva lo que vaya a tomar y compartir. Revisa qué cubre el evento o ajusta esta nota según lo acordado por el comité.
-      </p>
-      <p style="font-size:0.86rem;color:#67e8f9;">
-        * Tip: marca lo que ya tengas listo para que no se te olvide nada.
-      </p>
-      <div class="byob-list" id="byob-list">
-        <label class="byob-item"><input type="checkbox" /> <span>Bebidas de tu preferencia (con o sin alcohol / hidratación)</span></label>
-        <label class="byob-item"><input type="checkbox" /> <span>Hielera / hielos (si aplica por grupo o mesa)</span></label>
-        <label class="byob-item"><input type="checkbox" /> <span>Botana o snacks para compartir</span></label>
-        <label class="byob-item"><input type="checkbox" /> <span>Vaso reutilizable / termo, batería portátil e identificación</span></label>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <!-- Visor ampliado de imágenes de Dress Code -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de Dress Code">
-    <div class="lightbox-box">
-      <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar imagen">✕</button>
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-cap" style="margin-top:10px;"></p>
+  <!-- VISOR AMPLIADO -->
+  <div class="modal-view" id="modal-view" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modal-close" aria-label="Cerrar">✕</button>
+      <img id="modal-img" src="" alt="" />
+      <p id="modal-cap" style="margin-top:10px;font-weight:700;"></p>
     </div>
   </div>
 
   <script>
-    // 1. IMÁGENES DEL DRESS CODE (pon aquí tus archivos o URLs)
-    const DRESS_CODE_IMAGES = [
-      { src: "img/dress-1.jpg", label: "Look Azul / Cian" },
-      { src: "img/dress-2.jpg", label: "Negro + Brillos" },
-      { src: "img/dress-3.jpg", label: "Blanco Festival" }
-    ];
-
-    const galleryEl = document.getElementById("dress-gallery");
-    const lightboxEl = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxCap = document.getElementById("lightbox-cap");
-
-    function openLightbox(src, label) {
-      lightboxImg.src = src;
-      lightboxImg.alt = label;
-      lightboxCap.textContent = label;
-      lightboxEl.classList.add("open");
+    // 1. Sobre de carta al entrar
+    const envScreen = document.getElementById("envelope-screen");
+    const envEl = document.getElementById("envelope");
+    function openEnvelope() {
+      if (!envEl || !envScreen) return;
+      envEl.classList.add("is-opening");
+      setTimeout(() => envScreen.classList.add("opened"), 420);
     }
-
-    function closeLightbox() {
-      lightboxEl.classList.remove("open");
-      lightboxImg.src = "";
-    }
-
-    DRESS_CODE_IMAGES.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "dress-thumb";
-      const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = item.label;
-      img.loading = "lazy";
-
-      // Si aún no subes el archivo de imagen, oculta la miniatura rota automáticamente
-      img.addEventListener("error", () => { card.style.display = "none"; });
-
-      const cap = document.createElement("div");
-      cap.className = "dress-caption";
-      cap.textContent = item.label;
-
-      card.appendChild(img);
-      card.appendChild(cap);
-      card.addEventListener("click", () => openLightbox(item.src, item.label));
-      galleryEl.appendChild(card);
+    envEl.addEventListener("click", openEnvelope);
+    envEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
     });
 
-    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
-    lightboxEl.addEventListener("click", (e) => {
-      if (e.target === lightboxEl) closeLightbox();
+    // 2. Imagen de título (archivo local img/titulo-mipeton.png o subida desde el navegador)
+    const TITLE_STORAGE_KEY = "mipeton_title_img_v1";
+    const customTitleImg = document.getElementById("custom-title-img");
+    const fallbackTitle = document.getElementById("fallback-title");
+    const titleImgInput = document.getElementById("title-img-input");
+
+    function showTitleImage(src) {
+      if (!src) return;
+      customTitleImg.src = src;
+      customTitleImg.style.display = "block";
+      fallbackTitle.style.display = "none";
+    }
+
+    customTitleImg.addEventListener("load", () => {
+      if (customTitleImg.getAttribute("src")) {
+        customTitleImg.style.display = "block";
+        fallbackTitle.style.display = "none";
+      }
+    });
+    customTitleImg.addEventListener("error", () => {
+      const saved = localStorage.getItem(TITLE_STORAGE_KEY);
+      if (saved && customTitleImg.src !== saved) {
+        showTitleImage(saved);
+      } else {
+        customTitleImg.style.display = "none";
+        fallbackTitle.style.display = "block";
+      }
     });
 
-    // 2. Entrada dinámica
-    const splashEl = document.getElementById("splash");
-    function revealOnScroll() {
-      const triggerLine = window.innerHeight * 0.93;
-      document.querySelectorAll(".reveal").forEach((el, idx) => {
-        if (el.getBoundingClientRect().top < triggerLine) {
-          setTimeout(() => el.classList.add("is-visible"), idx * 75);
+    const savedTitle = localStorage.getItem(TITLE_STORAGE_KEY);
+    if (savedTitle) showTitleImage(savedTitle);
+
+    function compressDataUrl(file, maxW = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    titleImgInput.addEventListener("change", async () => {
+      const f = titleImgInput.files && titleImgInput.files[0];
+      if (!f) return;
+      try {
+        const dataUrl = await compressDataUrl(f, 960, 0.85);
+        localStorage.setItem(TITLE_STORAGE_KEY, dataUrl);
+        showTitleImage(dataUrl);
+      } catch (_) {}
+    });
+
+    // 3. Galerías interactivas (Lugar y Dress Code) con visor grande
+    const modalEl = document.getElementById("modal-view");
+    const modalImg = document.getElementById("modal-img");
+    const modalCap = document.getElementById("modal-cap");
+
+    function openModal(src, label) {
+      modalImg.src = src;
+      modalImg.alt = label || "";
+      modalCap.textContent = label || "";
+      modalEl.classList.add("open");
+    }
+    document.getElementById("modal-close").addEventListener("click", () => modalEl.classList.remove("open"));
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) modalEl.classList.remove("open"); });
+
+    function setupGallery(storageKey, gridEl, inputEl, defaultLabel) {
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (_) { items = []; }
+
+      function render() {
+        gridEl.innerHTML = "";
+        items.forEach((it) => {
+          const tile = document.createElement("div");
+          tile.className = "photo-tile";
+          const img = document.createElement("img");
+          img.src = it.src;
+          img.alt = it.label || defaultLabel;
+          img.loading = "lazy";
+          const cap = document.createElement("div");
+          cap.className = "photo-cap";
+          cap.textContent = it.label || defaultLabel;
+          tile.appendChild(img);
+          tile.appendChild(cap);
+          tile.addEventListener("click", () => openModal(it.src, it.label || defaultLabel));
+          gridEl.appendChild(tile);
+        });
+      }
+
+      render();
+
+      inputEl.addEventListener("change", async () => {
+        const f = inputEl.files && inputEl.files[0];
+        if (!f) return;
+        const label = prompt("Etiqueta o descripción corta de la foto:", f.name.replace(/\.[^/.]+$/, "")) || defaultLabel;
+        try {
+          const src = await compressDataUrl(f, 780, 0.74);
+          items.push({ src, label });
+          if (items.length > 10) items = items.slice(-10);
+          localStorage.setItem(storageKey, JSON.stringify(items));
+          render();
+        } catch (_) {
+          alert("No se pudo guardar la foto (verifica espacio del navegador).");
+        } finally {
+          inputEl.value = "";
         }
       });
     }
 
-    document.getElementById("enter-btn").addEventListener("click", () => {
-      splashEl.classList.add("hide");
-      revealOnScroll();
-    });
+    setupGallery("mipeton_place_photos_v1", document.getElementById("place-gallery"), document.getElementById("place-photo-input"), "Palapa la Victoria");
+    setupGallery("mipeton_dress_photos_v1", document.getElementById("dress-gallery"), document.getElementById("dress-photo-input"), "Dress Code");
 
-    window.addEventListener("scroll", revealOnScroll, { passive: true });
-    setTimeout(revealOnScroll, 350);
-
-    // 3. Efecto tilt dinámico en tarjetas
-    document.querySelectorAll(".tilt").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(750px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg) translateY(-3px)`;
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    });
-
-    // 4. Cuenta regresiva al 09 de enero de 2027 (hora local CST/CDT)
-    const eventTimestamp = new Date("2027-01-09T20:00:00-06:00").getTime();
-    function tickCountdown() {
-      const diff = Math.max(0, eventTimestamp - Date.now());
-      const days = Math.floor(diff / 86400000);
-      const hrs = Math.floor((diff / 3600000) % 24);
-      const mins = Math.floor((diff / 60000) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hrs").textContent = String(hrs).padStart(2, "0");
-      document.getElementById("cd-min").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-sec").textContent = String(secs).padStart(2, "0");
+    // 4. Cuenta regresiva al 09 de enero de 2027
+    const targetMs = new Date("2027-01-09T20:00:00-06:00").getTime();
+    function tick() {
+      const diff = Math.max(0, targetMs - Date.now());
+      document.getElementById("cd-d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cd-h").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cd-m").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cd-s").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
     }
-    tickCountdown();
-    setInterval(tickCountdown, 1000);
+    tick();
+    setInterval(tick, 1000);
 
     // 5. Checklist de consumo
-    document.querySelectorAll("#byob-list .byob-item input").forEach((box) => {
-      box.addEventListener("change", () => {
-        box.closest(".byob-item").classList.toggle("checked", box.checked);
-      });
+    document.querySelectorAll("#byob-list .byob-row input").forEach((ch) => {
+      ch.addEventListener("change", () => ch.closest(".byob-row").classList.toggle("done", ch.checked));
     });
 
-    // 6. Copiar ubicación, WhatsApp y Calendario
-    const fullAddress = "Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab. — https://maps.app.goo.gl/PdgS3na66izhJSx48";
-
-    document.getElementById("copy-loc").addEventListener("click", async (e) => {
+    // 6. Botones de ubicación, WhatsApp y calendario
+    const addrText = "Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab. — https://maps.app.goo.gl/PdgS3na66izhJSx48";
+    document.getElementById("btn-copy-addr").addEventListener("click", async (e) => {
       try {
-        await navigator.clipboard.writeText(fullAddress);
-        e.target.textContent = "✅ Dirección copiada";
-        setTimeout(() => (e.target.textContent = "📋 Copiar dirección"), 1800);
-      } catch (_) {
-        alert(fullAddress);
-      }
+        await navigator.clipboard.writeText(addrText);
+        e.target.textContent = "✅ Copiada";
+        setTimeout(() => (e.target.textContent = "📋 Copiar dirección"), 1600);
+      } catch (_) { alert(addrText); }
     });
 
-    document.getElementById("share-wa").addEventListener("click", () => {
-      const text = `⚡ *MIPETÓN ISSET · La Última Guardia*\n📅 09 de enero de 2027\n📍 Palapa la Victoria, Villahermosa, Tab.\n🗺️ https://maps.app.goo.gl/PdgS3na66izhJSx48\n✨ Dress code: Azul, cian, blanco o negro / brillos\n🍻 Lleva tu consumo\n🔗 ${window.location.href}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    document.getElementById("btn-wa").addEventListener("click", () => {
+      const msg = `⚡ *MIPETÓN ISSET · La Última Guardia*\n🗓️ 09 de enero de 2027\n📍 Palapa la Victoria, Villahermosa, Tab.\n🗺️ https://maps.app.goo.gl/PdgS3na66izhJSx48\n✨ Dress code: Azul, cian, blanco o negro + brillos\n🍻 Lleva tu consumo\n🔗 ${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
-    document.getElementById("add-cal").addEventListener("click", () => {
-      const start = new Date("2027-01-09T20:00:00-06:00");
-      const end = new Date(start.getTime() + 5 * 3600000);
-      const isoClean = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "BEGIN:VEVENT",
-        "SUMMARY:MIPETÓN ISSET · La Última Guardia",
-        `DTSTART:${isoClean(start)}`,
-        `DTEND:${isoClean(end)}`,
-        "LOCATION:Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.",
-        "DESCRIPTION:Dress code azul/cian/blanco/negro + brillos. Lleva tu consumo.",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-
+    document.getElementById("btn-ics").addEventListener("click", () => {
+      const s = new Date("2027-01-09T20:00:00-06:00");
+      const e = new Date(s.getTime() + 5 * 3600000);
+      const f = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","SUMMARY:MIPETÓN ISSET · La Última Guardia",`DTSTART:${f(s)}`,`DTEND:${f(e)}`,"LOCATION:Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.","DESCRIPTION:Dress code azul/cian/blanco/negro + brillos. Lleva tu consumo.","END:VEVENT","END:VCALENDAR"].join("\r\n");
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "mipeton-isset-2027.ics";
-      a.click();
+      a.href = url; a.download = "mipeton-isset-2027.ics"; a.click();
       URL.revokeObjectURL(url);
     });
 
-    // 7. Destellos y partículas de festival en canvas
-    const canvas = document.getElementById("festival-canvas");
-    const ctx = canvas.getContext("2d");
-    let width, height, sparks;
+    // 7. Efecto tilt en tarjetas
+    document.querySelectorAll(".tilt").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
 
-    function initCanvas() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      const palette = ["#22d3ee", "#38bdf8", "#60a5fa", "#ffffff"];
-      sparks = Array.from({ length: 48 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 1.2 + Math.random() * 2.8,
-        vy: -0.4 - Math.random() * 0.9,
-        vx: (Math.random() - 0.5) * 0.5,
-        alpha: 0.25 + Math.random() * 0.65,
-        color: palette[Math.floor(Math.random() * palette.length)]
+    // 8. Destellos de festival en canvas
+    const cv = document.getElementById("spark-canvas");
+    const cx = cv.getContext("2d");
+    let cw, ch, pts;
+    function resizeCv() {
+      cw = cv.width = window.innerWidth;
+      ch = cv.height = window.innerHeight;
+      const cols = ["#22d3ee", "#a5f3fc", "#38bdf8", "#ffffff"];
+      pts = Array.from({ length: 44 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: 1.2 + Math.random() * 2.5,
+        vy: -0.35 - Math.random() * 0.8,
+        vx: (Math.random() - 0.5) * 0.45,
+        a: 0.25 + Math.random() * 0.65,
+        c: cols[Math.floor(Math.random() * cols.length)]
       }));
     }
-
-    window.addEventListener("resize", initCanvas);
-    initCanvas();
-
-    function renderSparks() {
-      ctx.clearRect(0, 0, width, height);
-      for (const s of sparks) {
-        s.x += s.vx;
-        s.y += s.vy;
-        if (s.y < -12) { s.y = height + 12; s.x = Math.random() * width; }
-        if (s.x < -12) s.x = width + 12;
-        if (s.x > width + 12) s.x = -12;
-
-        ctx.save();
-        ctx.globalAlpha = s.alpha;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = s.color;
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+    window.addEventListener("resize", resizeCv);
+    resizeCv();
+    function drawSparks() {
+      cx.clearRect(0, 0, cw, ch);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -10) { p.y = ch + 10; p.x = Math.random() * cw; }
+        cx.save();
+        cx.globalAlpha = p.a;
+        cx.shadowBlur = 10;
+        cx.shadowColor = p.c;
+        cx.fillStyle = p.c;
+        cx.beginPath();
+        cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        cx.fill();
+        cx.restore();
       }
-      requestAnimationFrame(renderSparks);
+      requestAnimationFrame(drawSparks);
     }
-    renderSparks();
+    drawSparks();
   </script>
 </body>
 </html>
