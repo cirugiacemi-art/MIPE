@@ -266,4 +266,769 @@
     .gala-main.is-ready .gala-col:nth-child(2) .gala-reveal:nth-child(1) { transition-delay: 0.14s; }
     .gala-main.is-ready .gala-col:nth-child(2) .gala-reveal:nth-child(2) { transition-delay: 0.22s; }
     .gala-main.is-ready .gala-col:nth-child(3) .gala-reveal:nth-child(1) { transition-delay: 0.18s; }
-    .gala-main.is-ready .gala-col:nth-child(3) .gala-reveal:nth-child(2) { transition-delay: 0.26
+    .gala-main.is-ready .gala-col:nth-child(3) .gala-reveal:nth-child(2) { transition-delay: 0.26s; }
+
+    .gala-panel {
+      position: relative;
+      border-radius: 16px;
+      padding: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--line-fine);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.52);
+      overflow: hidden;
+    }
+
+    .gala-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.65), transparent);
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .gala-panel:hover {
+      border-color: var(--line-gala);
+      box-shadow: 0 28px 62px rgba(0, 0, 0, 0.64), 0 0 34px rgba(34, 211, 238, 0.13);
+    }
+
+    .gala-panel:hover::before {
+      opacity: 1;
+    }
+
+    /* CONTENEDOR TRANSPARENTE CENTRAL CON EL LOGO */
+    .title-transparent-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      background: var(--card-clear);
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      backdrop-filter: blur(6px);
+      text-align: center;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.38),
+        0 0 32px rgba(34, 211, 238, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .title-canvas {
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .logo-emblem-img {
+      max-width: min(260px, 84%);
+      max-height: 185px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 26px rgba(34, 211, 238, 0.32));
+      animation: emblemFloat 5s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes emblemFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .title-editorial {
+      margin-top: 2px;
+    }
+
+    .title-editorial .subtitle-gala {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .kicker {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sapphire);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--silver);
+    }
+
+    .note-text {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-fine), transparent);
+      margin: 16px 0;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .timer-box {
+      padding: 14px 6px;
+      border-radius: 12px;
+      background: rgba(4, 7, 14, 0.76);
+      border: 1px solid rgba(186, 230, 253, 0.2);
+      text-align: center;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .timer-box:hover {
+      border-color: rgba(34, 211, 238, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .timer-box .num {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ivory);
+      line-height: 1.1;
+      transition: transform 0.2s ease;
+    }
+
+    .timer-box .num.tick-bump {
+      transform: scale(1.06);
+      color: #e0f2fe;
+    }
+
+    .timer-box .unit {
+      margin-top: 4px;
+      display: block;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .gala-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(186, 230, 253, 0.26);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .gala-btn:hover {
+      background: rgba(34, 211, 238, 0.15);
+      border-color: rgba(125, 211, 252, 0.65);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .gala-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .gala-btn.compact {
+      padding: 6px 11px;
+      font-size: 0.74rem;
+    }
+
+    .map-frame {
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-fine);
+      background: #060911;
+    }
+
+    .map-frame iframe {
+      display: block;
+      width: 100%;
+      height: 185px;
+      border: 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line-fine);
+      background: #060911;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--line-gala);
+      transform: translateY(-2px);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.38s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-cap {
+      position: absolute;
+      inset-x: 0;
+      bottom: 0;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      color: var(--ivory);
+      background: linear-gradient(180deg, transparent, rgba(4, 7, 14, 0.92));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(4, 7, 14, 0.56);
+      border: 1px solid rgba(186, 230, 253, 0.14);
+      font-size: 0.85rem;
+      color: var(--silver);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .check-item:hover {
+      border-color: rgba(34, 211, 238, 0.42);
+      background: rgba(12, 24, 46, 0.7);
+    }
+
+    .check-item input {
+      accent-color: var(--sapphire);
+      transform: scale(1.1);
+    }
+
+    .check-item.is-checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .viewer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(3, 5, 9, 0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    .viewer-modal.is-open {
+      display: grid;
+    }
+
+    .viewer-box {
+      position: relative;
+      max-width: 580px;
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-velvet);
+      border: 1px solid var(--line-gala);
+      text-align: center;
+    }
+
+    .viewer-box img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .viewer-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-fine);
+      background: rgba(4, 7, 14, 0.88);
+      color: var(--ivory);
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .gala-reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-aura" aria-hidden="true"></div>
+  <div class="gala-veil" aria-hidden="true"></div>
+  <canvas id="gala-dust" aria-hidden="true"></canvas>
+
+  <!-- SOBRE DE GALA AL ENTRAR -->
+  <div class="gala-envelope-layer" id="gala-envelope-layer">
+    <div class="gala-envelope-box">
+      <div class="gala-envelope" id="gala-envelope" role="button" tabindex="0" aria-label="Abrir invitación de gala">
+        <div class="gala-flap"></div>
+        <div class="gala-seal">Gala · Abrir</div>
+        <div class="gala-envelope-inside">
+          <img class="gala-env-logo" src="img/logo-mipeton.png" alt="Logo MIPETÓN ISSET" />
+          <span class="gala-mini-label">Cohorte ISSET</span>
+          <span class="gala-env-title">MIPETÓN ISSET</span>
+          <span class="gala-env-date">La Última Guardia · 09 · 01 · 2027</span>
+        </div>
+      </div>
+      <div class="gala-tap-hint">Toca el sobre para abrir la invitación</div>
+    </div>
+  </div>
+
+  <!-- 3 COLUMNAS DE GALA -->
+  <main class="gala-main is-ready" id="gala-main">
+    <div class="gala-grid">
+
+      <!-- IZQUIERDA: LUGAR -->
+      <div class="gala-col">
+        <section class="gala-panel gala-reveal">
+          <div class="kicker">Ubicación</div>
+          <h2>Lugar del Evento</h2>
+          <p><strong style="color:#f8fafc;">Palapa la Victoria</strong></p>
+          <p class="note-text">Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.</p>
+
+          <div class="actions-row">
+            <a class="gala-btn" href="https://maps.app.goo.gl/PdgS3na66izhJSx48" target="_blank" rel="noopener">Abrir en Maps</a>
+            <button type="button" class="gala-btn" id="btn-copy-dir">Copiar dirección</button>
+            <label class="gala-btn" for="file-place">Subir foto del lugar</label>
+            <input type="file" id="file-place" accept="image/*" hidden />
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="Mapa Palapa la Victoria Villahermosa"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Palapa+la+Victoria,+Calle+20+de+Noviembre,+Plutarco+Elias+Calles,+86170+Villahermosa,+Tab.&output=embed">
+            </iframe>
+          </div>
+
+          <div class="gallery-grid" id="grid-place"></div>
+        </section>
+      </div>
+
+      <!-- CENTRO: CONTENEDOR TRANSPARENTE CON EL LOGO + CONTADOR -->
+      <div class="gala-col">
+        <div class="title-transparent-frame gala-reveal">
+          <div class="title-canvas">
+            <img
+              id="gala-title-img"
+              class="logo-emblem-img"
+              src="img/logo-mipeton.png"
+              alt="MIPETÓN ISSET · La Última Guardia"
+            />
+            <div class="title-editorial">
+              <div class="subtitle-gala">La Última Guardia</div>
+            </div>
+          </div>
+          <div class="actions-row" style="justify-content:center;margin-top:8px;">
+            <label class="gala-btn compact" for="file-title">Cambiar logo / título</label>
+            <input type="file" id="file-title" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <section class="gala-panel gala-reveal" style="text-align:center;">
+          <div class="kicker">Noche de Gala</div>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.58rem;font-weight:700;color:#f8fafc;margin-bottom:2px;">
+            Sábado 09 de Enero de 2027
+          </p>
+          <p class="note-text">Cuenta regresiva</p>
+
+          <div class="timer-grid" aria-live="polite">
+            <div class="timer-box"><span class="num" id="t-days">00</span><span class="unit">Días</span></div>
+            <div class="timer-box"><span class="num" id="t-hrs">00</span><span class="unit">Horas</span></div>
+            <div class="timer-box"><span class="num" id="t-min">00</span><span class="unit">Min</span></div>
+            <div class="timer-box"><span class="num" id="t-sec">00</span><span class="unit">Seg</span></div>
+          </div>
+
+          <div class="hairline"></div>
+
+          <div class="actions-row" style="justify-content:center;margin-top:0;">
+            <button type="button" class="gala-btn" id="btn-share">Compartir por WhatsApp</button>
+            <button type="button" class="gala-btn" id="btn-calendar">Agregar a calendario</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- DERECHA: DRESS CODE + LLEVA TU CONSUMO -->
+      <div class="gala-col">
+        <section class="gala-panel gala-reveal">
+          <div class="kicker">Etiqueta</div>
+          <h2>
+            <span>Dress Code</span>
+            <label class="gala-btn compact" for="file-dress">+ Imagen</label>
+            <input type="file" id="file-dress" accept="image/*" hidden />
+          </h2>
+          <p>
+            Acentos en <strong>azul noche, cian, blanco o negro</strong> con un toque de brillo elegante y calzado cómodo. Toca cada imagen para ampliarla.
+          </p>
+          <div class="gallery-grid" id="grid-dress"></div>
+        </section>
+
+        <section class="gala-panel gala-reveal">
+          <div class="kicker">Hospitalidad</div>
+          <h2>Lleva tu Consumo</h2>
+          <p>
+            Dinámica de consumo propio: cada asistente lleva lo que desee beber o compartir.
+          </p>
+          <div class="checklist" id="checklist-consumo">
+            <label class="check-item"><input type="checkbox" /> <span>Bebidas de tu preferencia</span></label>
+            <label class="check-item"><input type="checkbox" /> <span>Hielos o hielera (si aplica)</span></label>
+            <label class="check-item"><input type="checkbox" /> <span>Botana para compartir</span></label>
+            <label class="check-item"><input type="checkbox" /> <span>Vaso o termo e identificación</span></label>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- VISOR AMPLIADO -->
+  <div class="viewer-modal" id="viewer-modal" role="dialog" aria-modal="true">
+    <div class="viewer-box">
+      <button type="button" class="viewer-close" id="viewer-close" aria-label="Cerrar">✕</button>
+      <img id="viewer-img" src="" alt="" />
+      <p id="viewer-cap" class="note-text" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <script>
+    const envLayer = document.getElementById("gala-envelope-layer");
+    const envCard = document.getElementById("gala-envelope");
+    const mainEl = document.getElementById("gala-main");
+
+    function openGalaEnvelope() {
+      mainEl.classList.remove("is-ready");
+      envCard.classList.add("is-open");
+      setTimeout(() => {
+        envLayer.classList.add("is-dismissed");
+        requestAnimationFrame(() => mainEl.classList.add("is-ready"));
+      }, 460);
+    }
+    envCard.addEventListener("click", openGalaEnvelope);
+    envCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openGalaEnvelope();
+      }
+    });
+
+    function compressPhoto(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/png"));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const TITLE_STORAGE = "gala_mipeton_logo_v1";
+    const titleImg = document.getElementById("gala-title-img");
+    const envLogoImg = document.querySelector(".gala-env-logo");
+    const fileTitle = document.getElementById("file-title");
+    const DEFAULT_LOGO_SRC = "img/logo-mipeton.png";
+
+    function applyLogoSrc(src) {
+      if (!src) return;
+      titleImg.src = src;
+      if (envLogoImg) envLogoImg.src = src;
+    }
+
+    const savedLogo = localStorage.getItem(TITLE_STORAGE);
+    if (savedLogo) applyLogoSrc(savedLogo);
+
+    titleImg.addEventListener("error", () => {
+      if (titleImg.getAttribute("src") !== DEFAULT_LOGO_SRC) {
+        titleImg.src = DEFAULT_LOGO_SRC;
+      }
+    });
+
+    fileTitle.addEventListener("change", async () => {
+      const f = fileTitle.files && fileTitle.files[0];
+      if (!f) return;
+      try {
+        const out = await compressPhoto(f, 960, 0.9);
+        localStorage.setItem(TITLE_STORAGE, out);
+        applyLogoSrc(out);
+      } catch (_) {}
+    });
+
+    const modal = document.getElementById("viewer-modal");
+    const modalImg = document.getElementById("viewer-img");
+    const modalCap = document.getElementById("viewer-cap");
+
+    function showPhotoModal(src, label) {
+      modalImg.src = src;
+      modalImg.alt = label || "";
+      modalCap.textContent = label || "";
+      modal.classList.add("is-open");
+    }
+
+    titleImg.addEventListener("click", () => {
+      showPhotoModal(titleImg.src, "MIPETÓN ISSET · La Última Guardia");
+    });
+
+    document.getElementById("viewer-close").addEventListener("click", () => modal.classList.remove("is-open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("is-open");
+    });
+
+    function mountGallery(storageKey, gridEl, inputEl, fallbackCap) {
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (_) { items = []; }
+
+      function renderCards() {
+        gridEl.innerHTML = "";
+        items.forEach((entry) => {
+          const card = document.createElement("div");
+          card.className = "gallery-card";
+          const img = document.createElement("img");
+          img.src = entry.src;
+          img.alt = entry.label || fallbackCap;
+          img.loading = "lazy";
+          const cap = document.createElement("div");
+          cap.className = "gallery-cap";
+          cap.textContent = entry.label || fallbackCap;
+          card.appendChild(img);
+          card.appendChild(cap);
+          card.addEventListener("click", () => showPhotoModal(entry.src, entry.label || fallbackCap));
+          gridEl.appendChild(card);
+        });
+      }
+
+      renderCards();
+
+      inputEl.addEventListener("change", async () => {
+        const f = inputEl.files && inputEl.files[0];
+        if (!f) return;
+        const label = prompt("Etiqueta de la imagen:", f.name.replace(/\.[^/.]+$/, "")) || fallbackCap;
+        try {
+          const src = await compressPhoto(f, 800, 0.75);
+          items.push({ src, label });
+          if (items.length > 10) items = items.slice(-10);
+          localStorage.setItem(storageKey, JSON.stringify(items));
+          renderCards();
+        } catch (_) {
+          alert("No se pudo guardar la imagen.");
+        } finally {
+          inputEl.value = "";
+        }
+      });
+    }
+
+    mountGallery("gala_mipeton_place_v1", document.getElementById("grid-place"), document.getElementById("file-place"), "Palapa la Victoria");
+    mountGallery("gala_mipeton_dress_v1", document.getElementById("grid-dress"), document.getElementById("file-dress"), "Dress Code");
+
+    const galaTarget = new Date("2027-01-09T20:00:00-06:00").getTime();
+    let prevSec = "";
+    function setUnit(id, val, bump = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.textContent !== val) {
+        el.textContent = val;
+        if (bump) {
+          el.classList.remove("tick-bump");
+          void el.offsetWidth;
+          el.classList.add("tick-bump");
+          setTimeout(() => el.classList.remove("tick-bump"), 220);
+        }
+      }
+    }
+
+    function runCountdown() {
+      const diff = Math.max(0, galaTarget - Date.now());
+      const sec = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      setUnit("t-days", String(Math.floor(diff / 86400000)).padStart(2, "0"));
+      setUnit("t-hrs", String(Math.floor((diff / 3600000) % 24)).padStart(2, "0"));
+      setUnit("t-min", String(Math.floor((diff / 60000) % 60)).padStart(2, "0"));
+      setUnit("t-sec", sec, prevSec !== "" && prevSec !== sec);
+      prevSec = sec;
+    }
+    runCountdown();
+    setInterval(runCountdown, 1000);
+
+    document.querySelectorAll("#checklist-consumo .check-item input").forEach((box) => {
+      box.addEventListener("change", () => box.closest(".check-item").classList.toggle("is-checked", box.checked));
+    });
+
+    const locDetails = "Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab. — https://maps.app.goo.gl/PdgS3na66izhJSx48";
+    document.getElementById("btn-copy-dir").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(locDetails);
+        e.target.textContent = "Copiada";
+        setTimeout(() => (e.target.textContent = "Copiar dirección"), 1600);
+      } catch (_) {
+        alert(locDetails);
+      }
+    });
+
+    document.getElementById("btn-share").addEventListener("click", () => {
+      const msg = `MIPETÓN ISSET · La Última Guardia\n09 de enero de 2027\nPalapa la Victoria, Villahermosa, Tab.\nhttps://maps.app.goo.gl/PdgS3na66izhJSx48\nDress code: Azul noche, cian, blanco o negro con brillos\nLleva tu consumo\n${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    document.getElementById("btn-calendar").addEventListener("click", () => {
+      const s = new Date("2027-01-09T20:00:00-06:00");
+      const e = new Date(s.getTime() + 5 * 3600000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        "SUMMARY:MIPETÓN ISSET · La Última Guardia",
+        `DTSTART:${fmt(s)}`,
+        `DTEND:${fmt(e)}`,
+        "LOCATION:Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.",
+        "DESCRIPTION:Dress code azul noche, cian, blanco o negro con brillos. Lleva tu consumo.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mipeton-isset-2027.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const dustCanvas = document.getElementById("gala-dust");
+    const dustCtx = dustCanvas.getContext("2d");
+    let dw, dh, specks;
+
+    function setupDust() {
+      dw = dustCanvas.width = window.innerWidth;
+      dh = dustCanvas.height = window.innerHeight;
+      const colors = ["#e0f2fe", "#7dd3fc", "#22d3ee"];
+      specks = Array.from({ length: 28 }, () => ({
+        x: Math.random() * dw,
+        y: Math.random() * dh,
+        r: 0.9 + Math.random() * 2,
+        vy: -0.2 - Math.random() * 0.35,
+        vx: (Math.random() - 0.5) * 0.24,
+        phase: Math.random() * Math.PI * 2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+    }
+
+    window.addEventListener("resize", setupDust);
+    setupDust();
+
+    function drawDust() {
+      dustCtx.clearRect(0, 0, dw, dh);
+      for (const s of specks) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.phase += 0.025;
+        if (s.y < -12) { s.y = dh + 12; s.x = Math.random() * dw; }
+        if (s.x < -12) s.x = dw + 12;
+        if (s.x > dw + 12) s.x = -12;
+
+        const alpha = 0.15 + (Math.sin(s.phase) + 1) * 0.17;
+        dustCtx.save();
+        dustCtx.globalAlpha = alpha;
+        dustCtx.fillStyle = s.color;
+        dustCtx.beginPath();
+        dustCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        dustCtx.fill();
+        dustCtx.restore();
+      }
+      requestAnimationFrame(drawDust);
+    }
+    drawDust();
+  </script>
+</body>
+</html>
