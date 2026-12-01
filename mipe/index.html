@@ -6,16 +6,15 @@
   <title>MIPETÓN ISSET · La Última Guardia</title>
   <style>
     :root {
-      --bg-dark: #02050d;
-      --bg-mid: #061329;
+      --bg-0: #02040a;
+      --bg-1: #050f24;
       --cyan: #22d3ee;
-      --cyan-bright: #a5f3fc;
+      --cyan-hi: #cffafe;
       --blue: #2563eb;
-      --blue-glow: #38bdf8;
-      --white: #f8fafc;
-      --glass-bg: rgba(7, 19, 41, 0.72);
-      --glass-clear: rgba(8, 24, 52, 0.28);
-      --border-neon: rgba(34, 211, 238, 0.55);
+      --sky: #38bdf8;
+      --white: #ffffff;
+      --panel-bg: rgba(4, 14, 34, 0.84);
+      --panel-clear: rgba(6, 20, 48, 0.24);
     }
 
     * { box-sizing: border-box; }
@@ -27,26 +26,34 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--white);
       background:
-        radial-gradient(circle at 50% 8%, rgba(34, 211, 238, 0.28), transparent 42%),
-        radial-gradient(circle at 12% 72%, rgba(37, 99, 235, 0.28), transparent 46%),
-        radial-gradient(circle at 88% 72%, rgba(14, 165, 233, 0.24), transparent 46%),
-        linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-mid) 52%, #020617 100%);
+        radial-gradient(circle at 50% 6%, rgba(34, 211, 238, 0.36), transparent 44%),
+        radial-gradient(circle at 10% 78%, rgba(37, 99, 235, 0.36), transparent 48%),
+        radial-gradient(circle at 90% 78%, rgba(56, 189, 248, 0.32), transparent 48%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 52%, #020510 100%);
       overflow-x: hidden;
     }
 
-    /* Patrón sutil de grabado maya + haces de festival */
-    .maya-overlay {
+    /* Grilla neón + grabado maya animado */
+    .grid-pulse {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.14;
       background-image:
-        repeating-linear-gradient(45deg, rgba(34, 211, 238, 0.28) 0 2px, transparent 2px 14px),
-        repeating-linear-gradient(-45deg, rgba(56, 189, 248, 0.24) 0 2px, transparent 2px 14px);
+        linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, rgba(165, 243, 252, 0.04) 0 2px, transparent 2px 16px),
+        repeating-linear-gradient(-45deg, rgba(56, 189, 248, 0.04) 0 2px, transparent 2px 16px);
+      background-size: 36px 36px, 36px 36px, auto, auto;
+      animation: gridDrift 18s linear infinite;
     }
 
-    .festival-lights {
+    @keyframes gridDrift {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 36px 36px, 36px 36px, 64px 0, -64px 0; }
+    }
+
+    .stage-beams {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -54,26 +61,26 @@
       overflow: hidden;
     }
 
-    .ray {
+    .beam {
       position: absolute;
-      top: -15%;
-      width: 26vw;
-      height: 135vh;
-      background: linear-gradient(180deg, rgba(165, 243, 252, 0.22), rgba(37, 99, 235, 0.04) 70%, transparent);
-      filter: blur(18px);
-      animation: raySweep 7.5s ease-in-out infinite alternate;
+      top: -18%;
+      width: 28vw;
+      height: 140vh;
+      background: linear-gradient(180deg, rgba(165, 243, 252, 0.28), rgba(37, 99, 235, 0.06) 65%, transparent);
+      filter: blur(16px);
+      animation: beamScan 6.5s ease-in-out infinite alternate;
     }
 
-    .ray.r1 { left: 8%; transform: rotate(-18deg); }
-    .ray.r2 { left: 42%; transform: rotate(4deg); animation-delay: -2.4s; }
-    .ray.r3 { left: 74%; transform: rotate(18deg); animation-delay: -4.8s; }
+    .beam.b1 { left: 6%; transform: rotate(-18deg); }
+    .beam.b2 { left: 40%; transform: rotate(3deg); animation-delay: -2.1s; }
+    .beam.b3 { left: 72%; transform: rotate(18deg); animation-delay: -4.2s; }
 
-    @keyframes raySweep {
-      0% { opacity: 0.35; transform: rotate(-16deg) scaleX(0.92); }
-      100% { opacity: 0.9; transform: rotate(16deg) scaleX(1.12); }
+    @keyframes beamScan {
+      0% { opacity: 0.4; transform: rotate(-17deg) scaleX(0.9); }
+      100% { opacity: 0.95; transform: rotate(17deg) scaleX(1.15); }
     }
 
-    #spark-canvas {
+    #fx-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -82,20 +89,25 @@
       z-index: 1;
     }
 
-    /* Palmeras decorativas laterales */
     .palm-decor {
       position: fixed;
-      bottom: -8px;
-      width: 150px;
-      height: 220px;
+      bottom: -6px;
+      width: 165px;
+      height: 235px;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.36;
-      filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.45));
+      opacity: 0.48;
+      filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.65));
+      animation: palmSway 4.8s ease-in-out infinite alternate;
     }
 
-    .palm-left { left: -12px; transform: scaleX(1); }
-    .palm-right { right: -12px; transform: scaleX(-1); }
+    .palm-left { left: -10px; transform-origin: bottom left; }
+    .palm-right { right: -10px; transform: scaleX(-1); transform-origin: bottom right; }
+
+    @keyframes palmSway {
+      0% { filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45)); }
+      100% { filter: drop-shadow(0 0 20px rgba(165, 243, 252, 0.85)); }
+    }
 
     /* SOBRE DE CARTA AL ENTRAR */
     .envelope-screen {
@@ -105,9 +117,8 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      background:
-        radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.22), rgba(2, 5, 13, 0.96) 72%);
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      background: radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.28), rgba(2, 4, 10, 0.97) 72%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
     .envelope-screen.opened {
@@ -118,58 +129,45 @@
 
     .envelope-wrap {
       text-align: center;
-      max-width: 420px;
+      max-width: 430px;
       width: 100%;
-    }
-
-    .envelope-hint {
-      margin-top: 16px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--cyan-bright);
-      text-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
-      animation: pulseText 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseText {
-      0%, 100% { opacity: 0.65; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-3px); }
     }
 
     .envelope {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 11;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #0b2447, #051124);
-      border: 2px solid var(--cyan);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #0c2c59, #040d1c);
+      border: 2.5px solid var(--cyan);
       box-shadow:
-        0 0 32px rgba(34, 211, 238, 0.45),
-        inset 0 0 24px rgba(56, 189, 248, 0.25);
+        0 0 36px rgba(34, 211, 238, 0.55),
+        0 10px 0 #082f49,
+        inset 0 0 26px rgba(56, 189, 248, 0.3);
       cursor: pointer;
-      overflow: visible;
-      transition: transform 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .envelope:hover {
       transform: translateY(-4px) scale(1.015);
+      box-shadow:
+        0 0 46px rgba(165, 243, 252, 0.8),
+        0 12px 0 #082f49;
     }
 
     .envelope-flap {
       position: absolute;
       inset: 0 0 auto 0;
       height: 56%;
-      background: linear-gradient(180deg, #103566, #081c38);
+      background: linear-gradient(180deg, #13407d, #071933);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-top: 2px solid var(--cyan-bright);
+      border-top: 2px solid var(--cyan-hi);
       transform-origin: top center;
-      transition: transform 0.7s cubic-bezier(0.22, 1.25, 0.36, 1);
+      transition: transform 0.68s cubic-bezier(0.22, 1.3, 0.36, 1);
       z-index: 3;
     }
 
-    .envelope.is-opening .envelope-flap {
-      transform: rotateX(175deg);
-    }
+    .envelope.is-opening .envelope-flap { transform: rotateX(175deg); }
 
     .envelope-seal {
       position: absolute;
@@ -177,16 +175,16 @@
       top: 46%;
       transform: translate(-50%, -50%);
       z-index: 4;
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #0284c7, #22d3ee);
+      background: linear-gradient(90deg, #0284c7, #22d3ee, #cffafe);
       color: #020617;
       font-weight: 900;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       border: 2px solid var(--white);
-      box-shadow: 0 0 20px rgba(165, 243, 252, 0.85);
+      box-shadow: 0 0 24px rgba(165, 243, 252, 0.95);
     }
 
     .envelope-letter-preview {
@@ -201,126 +199,150 @@
       gap: 4px;
     }
 
-    /* LAYOUT PRINCIPAL EN 3 COLUMNAS */
+    .envelope-hint {
+      margin-top: 16px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--cyan-hi);
+      text-shadow: 0 0 14px var(--cyan);
+      animation: hintBounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes hintBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.72; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* 3 COLUMNAS */
     .stage-shell {
       position: relative;
       z-index: 2;
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       padding: 24px 16px 72px;
     }
 
     .three-cols {
       display: grid;
-      grid-template-columns: 1fr 1.18fr 1fr;
+      grid-template-columns: 1fr 1.2fr 1fr;
       gap: 18px;
       align-items: start;
     }
 
     @media (max-width: 1020px) {
-      .three-cols {
-        grid-template-columns: 1fr;
-      }
+      .three-cols { grid-template-columns: 1fr; }
     }
 
-    /* PLACAS BRILLANTES ESTILO GUARDIAS PERRITO 2 */
-    .gloss-card {
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* PLACA BRILLANTE ESTILO GUARDIAS PERRITO + FESTIVAL NEÓN */
+    .perrito-plate {
       position: relative;
       border-radius: 20px;
       padding: 20px;
-      background: var(--glass-bg);
-      border: 1.5px solid var(--border-neon);
+      background:
+        linear-gradient(160deg, rgba(14, 165, 233, 0.22), var(--panel-bg) 38%, rgba(3, 10, 25, 0.92));
+      border: 2px solid rgba(34, 211, 238, 0.75);
       backdrop-filter: blur(14px);
       box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.6),
-        0 0 22px rgba(34, 211, 238, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        0 6px 0 rgba(7, 89, 133, 0.85),
+        0 16px 38px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(34, 211, 238, 0.3),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
-    /* Brillo superior tipo placa metálica / neón */
-    .gloss-card::before {
+    /* Reflejo diagonal brillante superior */
+    .perrito-plate::before {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
-      height: 46%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(34, 211, 238, 0.03) 70%, transparent);
+      height: 52%;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.22), rgba(165, 243, 252, 0.06) 55%, transparent);
       pointer-events: none;
     }
 
-    /* Cenefa / columna de grabado maya superior e inferior */
-    .maya-border {
-      height: 8px;
+    .perrito-plate:hover {
+      border-color: var(--cyan-hi);
+      box-shadow:
+        0 7px 0 rgba(2, 132, 199, 0.95),
+        0 20px 44px rgba(0, 0, 0, 0.78),
+        0 0 34px rgba(34, 211, 238, 0.52),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    /* Cenefa maya neón */
+    .maya-strip {
+      height: 9px;
       border-radius: 999px;
       margin-bottom: 14px;
       background: repeating-linear-gradient(
         90deg,
         var(--cyan) 0 10px,
-        #0c4a6e 10px 14px,
+        #0369a1 10px 14px,
         var(--white) 14px 18px,
-        #0c4a6e 18px 22px
+        #0284c7 18px 22px
       );
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.75);
     }
 
-    .gloss-card:hover {
-      border-color: var(--cyan-bright);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.7),
-        0 0 30px rgba(34, 211, 238, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-
-    /* CONTENEDOR TRANSPARENTE CENTRAL PARA IMAGEN DE TÍTULO */
+    /* CONTENEDOR TRANSPARENTE DE TÍTULO CENTRAL */
     .title-transparent-box {
-      background: var(--glass-clear);
-      border: 1.5px dashed rgba(165, 243, 252, 0.65);
-      border-radius: 20px;
+      position: relative;
+      background: var(--panel-clear);
+      border: 2px dashed rgba(165, 243, 252, 0.78);
+      border-radius: 22px;
       padding: 16px;
       text-align: center;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 0 26px rgba(34, 211, 238, 0.22);
-      margin-bottom: 16px;
+      backdrop-filter: blur(4px);
+      box-shadow:
+        0 0 28px rgba(34, 211, 238, 0.32),
+        inset 0 0 20px rgba(34, 211, 238, 0.12);
     }
 
     .title-img-frame {
-      min-height: 110px;
+      min-height: 115px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 14px;
-      padding: 8px;
+      padding: 6px;
       background: transparent;
     }
 
     .title-img-frame img {
       max-width: 100%;
-      max-height: 190px;
+      max-height: 200px;
       object-fit: contain;
       border-radius: 12px;
-      filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.65));
+      filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.85));
     }
 
     .fallback-title-text h1 {
       margin: 0;
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
       font-weight: 900;
       letter-spacing: 0.04em;
       color: var(--white);
-      text-shadow: 0 0 14px var(--cyan), 0 0 28px var(--blue);
+      text-shadow: 0 0 12px var(--cyan), 0 0 28px var(--blue);
     }
 
     .fallback-title-text .sub {
-      font-size: 0.9rem;
-      font-weight: 800;
+      font-size: 0.92rem;
+      font-weight: 900;
       letter-spacing: 0.16em;
-      color: var(--cyan-bright);
+      color: var(--cyan-hi);
       text-transform: uppercase;
       margin-top: 4px;
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
     }
 
-    /* PLACAS DEL CONTADOR ESTILO GUARDIAS */
+    /* CONTADOR EN PLACAS BRILLANTES */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -329,40 +351,39 @@
     }
 
     .guard-plate {
-      position: relative;
       padding: 12px 6px;
       border-radius: 14px;
       text-align: center;
-      background: linear-gradient(165deg, rgba(14, 165, 233, 0.34), rgba(6, 18, 42, 0.92));
-      border: 1.5px solid rgba(165, 243, 252, 0.65);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.42), rgba(4, 15, 36, 0.95));
+      border: 1.5px solid var(--cyan-hi);
       box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.5),
-        0 0 14px rgba(34, 211, 238, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        0 4px 0 rgba(3, 105, 161, 0.9),
+        0 0 16px rgba(34, 211, 238, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
 
     .guard-plate .num {
       display: block;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 900;
       color: var(--white);
-      text-shadow: 0 0 12px var(--cyan);
+      text-shadow: 0 0 14px var(--cyan);
     }
 
     .guard-plate .lbl {
       font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--cyan-bright);
+      color: var(--cyan-hi);
       text-transform: uppercase;
     }
 
     h2 {
       margin: 0 0 10px;
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       font-weight: 900;
       color: var(--white);
-      text-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -384,40 +405,42 @@
     }
 
     .neon-btn {
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 10px;
-      border: 1px solid rgba(165, 243, 252, 0.6);
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.45), rgba(34, 211, 238, 0.2));
+      border: 1.5px solid var(--cyan-hi);
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.65), rgba(34, 211, 238, 0.28));
       color: var(--white);
       font-weight: 800;
       font-size: 0.8rem;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
-      transition: transform 0.15s ease, filter 0.2s ease;
+      box-shadow:
+        0 3px 0 rgba(7, 89, 133, 0.9),
+        0 0 14px rgba(34, 211, 238, 0.35);
+      transition: transform 0.14s ease, filter 0.18s ease;
     }
 
     .neon-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.18);
+      filter: brightness(1.2);
     }
 
     .map-box {
       margin-top: 12px;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(165, 243, 252, 0.45);
-      background: rgba(2, 6, 23, 0.85);
+      border: 1.5px solid rgba(165, 243, 252, 0.65);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.25);
+      background: rgba(2, 6, 23, 0.9);
     }
 
     .map-box iframe {
       display: block;
       width: 100%;
-      height: 185px;
+      height: 190px;
       border: 0;
     }
 
-    /* Galerías de fotos (Lugar y Dress Code) estilo álbum */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -429,11 +452,15 @@
       position: relative;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(165, 243, 252, 0.48);
-      background: rgba(2, 6, 23, 0.85);
+      border: 1.5px solid rgba(165, 243, 252, 0.62);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.24);
+      background: rgba(2, 6, 23, 0.9);
       aspect-ratio: 4 / 3;
       cursor: pointer;
+      transition: transform 0.18s ease;
     }
+
+    .photo-tile:hover { transform: scale(1.03); }
 
     .photo-tile img {
       width: 100%;
@@ -448,8 +475,8 @@
       bottom: 0;
       padding: 5px 8px;
       font-size: 0.7rem;
-      font-weight: 700;
-      background: linear-gradient(180deg, transparent, rgba(2, 6, 23, 0.92));
+      font-weight: 800;
+      background: linear-gradient(180deg, transparent, rgba(2, 6, 23, 0.94));
       color: var(--white);
       white-space: nowrap;
       overflow: hidden;
@@ -469,16 +496,17 @@
       gap: 9px;
       padding: 9px 11px;
       border-radius: 12px;
-      background: rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(165, 243, 252, 0.25);
+      background: rgba(3, 12, 28, 0.72);
+      border: 1px solid rgba(165, 243, 252, 0.35);
       font-size: 0.84rem;
       cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
+    .byob-row:hover { border-color: var(--cyan); }
     .byob-row input { accent-color: var(--cyan); transform: scale(1.15); }
     .byob-row.done span { text-decoration: line-through; opacity: 0.6; }
 
-    /* Visor grande tipo álbum */
     .modal-view {
       position: fixed;
       inset: 0;
@@ -486,7 +514,7 @@
       display: none;
       place-items: center;
       padding: 18px;
-      background: rgba(2, 6, 23, 0.92);
+      background: rgba(2, 5, 13, 0.92);
       backdrop-filter: blur(8px);
     }
 
@@ -496,12 +524,12 @@
       position: relative;
       max-width: 560px;
       width: 100%;
-      background: #071329;
-      border: 1.5px solid var(--cyan);
+      background: #06142e;
+      border: 2px solid var(--cyan);
       border-radius: 18px;
       padding: 14px;
       text-align: center;
-      box-shadow: 0 0 30px rgba(34, 211, 238, 0.35);
+      box-shadow: 0 0 34px rgba(34, 211, 238, 0.45);
     }
 
     .modal-card img {
@@ -518,43 +546,37 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--white);
-      background: rgba(2, 6, 23, 0.85);
+      border: 1.5px solid var(--white);
+      background: rgba(2, 6, 23, 0.88);
       color: var(--white);
       font-weight: 900;
       cursor: pointer;
     }
-
-    .stack-col {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
   </style>
 </head>
 <body>
-  <div class="maya-overlay" aria-hidden="true"></div>
-  <div class="festival-lights" aria-hidden="true">
-    <div class="ray r1"></div>
-    <div class="ray r2"></div>
-    <div class="ray r3"></div>
+  <div class="grid-pulse" aria-hidden="true"></div>
+  <div class="stage-beams" aria-hidden="true">
+    <div class="beam b1"></div>
+    <div class="beam b2"></div>
+    <div class="beam b3"></div>
   </div>
-  <canvas id="spark-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
 
-  <!-- Palmeras estilo flyer -->
+  <!-- Palmeras neón -->
   <svg class="palm-decor palm-left" viewBox="0 0 140 220" fill="none" aria-hidden="true">
     <path d="M24 218 Q36 135 28 58" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
-    <path d="M28 60 Q70 28 118 46 Q74 52 28 60Z" fill="#0284c7" stroke="#a5f3fc" stroke-width="1.5"/>
-    <path d="M28 60 Q76 58 124 88 Q74 78 28 60Z" fill="#0369a1" stroke="#a5f3fc" stroke-width="1.5"/>
-    <path d="M28 60 Q0 24 -26 36 Q2 44 28 60Z" fill="#0284c7" stroke="#a5f3fc" stroke-width="1.5"/>
-    <path d="M28 60 Q64 14 96 14 Q62 28 28 60Z" fill="#38bdf8" stroke="#a5f3fc" stroke-width="1.5"/>
+    <path d="M28 60 Q70 28 118 46 Q74 52 28 60Z" fill="#0284c7" stroke="#cffafe" stroke-width="1.5"/>
+    <path d="M28 60 Q76 58 124 88 Q74 78 28 60Z" fill="#0369a1" stroke="#cffafe" stroke-width="1.5"/>
+    <path d="M28 60 Q0 24 -26 36 Q2 44 28 60Z" fill="#0284c7" stroke="#cffafe" stroke-width="1.5"/>
+    <path d="M28 60 Q64 14 96 14 Q62 28 28 60Z" fill="#38bdf8" stroke="#cffafe" stroke-width="1.5"/>
   </svg>
   <svg class="palm-decor palm-right" viewBox="0 0 140 220" fill="none" aria-hidden="true">
     <path d="M24 218 Q36 135 28 58" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
-    <path d="M28 60 Q70 28 118 46 Q74 52 28 60Z" fill="#0284c7" stroke="#a5f3fc" stroke-width="1.5"/>
-    <path d="M28 60 Q76 58 124 88 Q74 78 28 60Z" fill="#0369a1" stroke="#a5f3fc" stroke-width="1.5"/>
-    <path d="M28 60 Q0 24 -26 36 Q2 44 28 60Z" fill="#0284c7" stroke="#a5f3fc" stroke-width="1.5"/>
-    <path d="M28 60 Q64 14 96 14 Q62 28 28 60Z" fill="#38bdf8" stroke="#a5f3fc" stroke-width="1.5"/>
+    <path d="M28 60 Q70 28 118 46 Q74 52 28 60Z" fill="#0284c7" stroke="#cffafe" stroke-width="1.5"/>
+    <path d="M28 60 Q76 58 124 88 Q74 78 28 60Z" fill="#0369a1" stroke="#cffafe" stroke-width="1.5"/>
+    <path d="M28 60 Q0 24 -26 36 Q2 44 28 60Z" fill="#0284c7" stroke="#cffafe" stroke-width="1.5"/>
+    <path d="M28 60 Q64 14 96 14 Q62 28 28 60Z" fill="#38bdf8" stroke="#cffafe" stroke-width="1.5"/>
   </svg>
 
   <!-- SOBRE DE CARTA AL ENTRAR -->
@@ -564,22 +586,22 @@
         <div class="envelope-flap"></div>
         <div class="envelope-seal">✦ Abrir Carta ✦</div>
         <div class="envelope-letter-preview">
-          <span style="font-size:0.74rem;letter-spacing:0.14em;color:#a5f3fc;font-weight:800;">INVITACIÓN OFICIAL</span>
-          <strong style="font-size:1.35rem;color:#ffffff;text-shadow:0 0 12px #22d3ee;">MIPETÓN ISSET</strong>
-          <span style="font-size:0.85rem;color:#bae6fd;font-weight:700;">LA ÚLTIMA GUARDIA · 09 ENE 2027</span>
+          <span style="font-size:0.74rem;letter-spacing:0.16em;color:#cffafe;font-weight:800;">INVITACIÓN OFICIAL</span>
+          <strong style="font-size:1.4rem;color:#ffffff;text-shadow:0 0 14px #22d3ee;">MIPETÓN ISSET</strong>
+          <span style="font-size:0.86rem;color:#a5f3fc;font-weight:800;">LA ÚLTIMA GUARDIA · 09 ENE 2027</span>
         </div>
       </div>
       <div class="envelope-hint">Toca el sobre para abrir tu pase</div>
     </div>
   </div>
 
-  <!-- CONTENIDO PRINCIPAL EN 3 COLUMNAS -->
+  <!-- 3 COLUMNAS -->
   <main class="stage-shell" id="main-content">
     <div class="three-cols">
 
-      <!-- COLUMNA IZQUIERDA: LUGAR DEL EVENTO + MAPA + FOTOS DEL LUGAR -->
-      <section class="gloss-card tilt">
-        <div class="maya-border"></div>
+      <!-- COLUMNA IZQUIERDA: LUGAR -->
+      <section class="perrito-plate tilt">
+        <div class="maya-strip"></div>
         <h2><span>📍 Lugar del Evento</span></h2>
         <p><strong style="color:#ffffff;">Palapa la Victoria</strong></p>
         <p>Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.</p>
@@ -591,7 +613,6 @@
           <input type="file" id="place-photo-input" accept="image/*" hidden />
         </div>
 
-        <!-- Visualización de mapa -->
         <div class="map-box">
           <iframe
             title="Mapa Palapa la Victoria Villahermosa"
@@ -601,7 +622,6 @@
           </iframe>
         </div>
 
-        <!-- Fotos del lugar -->
         <div class="photo-grid" id="place-gallery"></div>
       </section>
 
@@ -609,7 +629,6 @@
       <div class="stack-col">
         <div class="title-transparent-box tilt">
           <div class="title-img-frame" id="title-container">
-            <!-- Si colocas una imagen de título en img/titulo-mipeton.png (o subes una), se muestra aquí -->
             <img id="custom-title-img" src="img/titulo-mipeton.png" alt="MIPETÓN ISSET · La Última Guardia" style="display:none;" />
             <div class="fallback-title-text" id="fallback-title">
               <h1>MIPETÓN ISSET</h1>
@@ -623,12 +642,12 @@
           </div>
         </div>
 
-        <section class="gloss-card tilt" style="text-align:center;">
-          <div class="maya-border"></div>
-          <p style="font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;color:#a5f3fc;font-weight:800;">
+        <section class="perrito-plate tilt" style="text-align:center;">
+          <div class="maya-strip"></div>
+          <p style="font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;color:#cffafe;font-weight:900;">
             ⚡ Festival · Cohorte ISSET
           </p>
-          <p style="font-size:1.12rem;font-weight:900;color:#ffffff;margin:6px 0 10px;">
+          <p style="font-size:1.15rem;font-weight:900;color:#ffffff;margin:6px 0 10px;text-shadow:0 0 10px rgba(34,211,238,0.5);">
             🗓️ Sábado 09 de Enero de 2027
           </p>
 
@@ -646,10 +665,10 @@
         </section>
       </div>
 
-      <!-- COLUMNA DERECHA: DRESS CODE (CON SUBIDA DE FOTOS) + LLEVA TU CONSUMO -->
+      <!-- COLUMNA DERECHA: DRESS CODE + LLEVA TU CONSUMO -->
       <div class="stack-col">
-        <section class="gloss-card tilt">
-          <div class="maya-border"></div>
+        <section class="perrito-plate tilt">
+          <div class="maya-strip"></div>
           <h2>
             <span>✨ Dress Code</span>
             <label class="neon-btn" for="dress-photo-input" style="padding:5px 9px;font-size:0.72rem;">+ Foto</label>
@@ -661,8 +680,8 @@
           <div class="photo-grid" id="dress-gallery"></div>
         </section>
 
-        <section class="gloss-card tilt">
-          <div class="maya-border"></div>
+        <section class="perrito-plate tilt">
+          <div class="maya-strip"></div>
           <h2><span>🍻 Lleva tu Consumo</span></h2>
           <p>
             Cada quien lleva lo que vaya a consumir y compartir. Marca tu lista para llegar listo:
@@ -679,7 +698,6 @@
     </div>
   </main>
 
-  <!-- VISOR AMPLIADO -->
   <div class="modal-view" id="modal-view" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button type="button" class="modal-x" id="modal-close" aria-label="Cerrar">✕</button>
@@ -689,7 +707,6 @@
   </div>
 
   <script>
-    // 1. Sobre de carta al entrar
     const envScreen = document.getElementById("envelope-screen");
     const envEl = document.getElementById("envelope");
     function openEnvelope() {
@@ -699,13 +716,9 @@
     }
     envEl.addEventListener("click", openEnvelope);
     envEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openEnvelope();
-      }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); }
     });
 
-    // 2. Imagen de título (archivo local img/titulo-mipeton.png o subida desde el navegador)
     const TITLE_STORAGE_KEY = "mipeton_title_img_v1";
     const customTitleImg = document.getElementById("custom-title-img");
     const fallbackTitle = document.getElementById("fallback-title");
@@ -768,7 +781,6 @@
       } catch (_) {}
     });
 
-    // 3. Galerías interactivas (Lugar y Dress Code) con visor grande
     const modalEl = document.getElementById("modal-view");
     const modalImg = document.getElementById("modal-img");
     const modalCap = document.getElementById("modal-cap");
@@ -828,7 +840,6 @@
     setupGallery("mipeton_place_photos_v1", document.getElementById("place-gallery"), document.getElementById("place-photo-input"), "Palapa la Victoria");
     setupGallery("mipeton_dress_photos_v1", document.getElementById("dress-gallery"), document.getElementById("dress-photo-input"), "Dress Code");
 
-    // 4. Cuenta regresiva al 09 de enero de 2027
     const targetMs = new Date("2027-01-09T20:00:00-06:00").getTime();
     function tick() {
       const diff = Math.max(0, targetMs - Date.now());
@@ -840,12 +851,10 @@
     tick();
     setInterval(tick, 1000);
 
-    // 5. Checklist de consumo
     document.querySelectorAll("#byob-list .byob-row input").forEach((ch) => {
       ch.addEventListener("change", () => ch.closest(".byob-row").classList.toggle("done", ch.checked));
     });
 
-    // 6. Botones de ubicación, WhatsApp y calendario
     const addrText = "Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab. — https://maps.app.goo.gl/PdgS3na66izhJSx48";
     document.getElementById("btn-copy-addr").addEventListener("click", async (e) => {
       try {
@@ -872,32 +881,30 @@
       URL.revokeObjectURL(url);
     });
 
-    // 7. Efecto tilt en tarjetas
     document.querySelectorAll(".tilt").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+        card.style.transform = `perspective(800px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
       });
       card.addEventListener("pointerleave", () => { card.style.transform = ""; });
     });
 
-    // 8. Destellos de festival en canvas
-    const cv = document.getElementById("spark-canvas");
+    const cv = document.getElementById("fx-canvas");
     const cx = cv.getContext("2d");
     let cw, ch, pts;
     function resizeCv() {
       cw = cv.width = window.innerWidth;
       ch = cv.height = window.innerHeight;
-      const cols = ["#22d3ee", "#a5f3fc", "#38bdf8", "#ffffff"];
-      pts = Array.from({ length: 44 }, () => ({
+      const cols = ["#22d3ee", "#cffafe", "#38bdf8", "#ffffff"];
+      pts = Array.from({ length: 56 }, () => ({
         x: Math.random() * cw,
         y: Math.random() * ch,
-        r: 1.2 + Math.random() * 2.5,
-        vy: -0.35 - Math.random() * 0.8,
-        vx: (Math.random() - 0.5) * 0.45,
-        a: 0.25 + Math.random() * 0.65,
+        r: 1.3 + Math.random() * 2.8,
+        vy: -0.4 - Math.random() * 0.9,
+        vx: (Math.random() - 0.5) * 0.5,
+        a: 0.3 + Math.random() * 0.65,
         c: cols[Math.floor(Math.random() * cols.length)]
       }));
     }
@@ -910,7 +917,7 @@
         if (p.y < -10) { p.y = ch + 10; p.x = Math.random() * cw; }
         cx.save();
         cx.globalAlpha = p.a;
-        cx.shadowBlur = 10;
+        cx.shadowBlur = 12;
         cx.shadowColor = p.c;
         cx.fillStyle = p.c;
         cx.beginPath();
