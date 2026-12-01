@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MIPETÓN ISSET · La Última Guardia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #04070f;
-      --bg-elevated: #091120;
-      --surface: rgba(11, 20, 38, 0.72);
-      --surface-clear: rgba(11, 20, 38, 0.22);
-      --border-subtle: rgba(148, 163, 184, 0.22);
-      --border-accent: rgba(56, 189, 248, 0.45);
-      --accent: #38bdf8;
-      --accent-soft: #bae6fd;
-      --gold-mist: #e2e8f0;
-      --text-primary: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-obsidian: #05070c;
+      --bg-velvet: #0b101b;
+      --card-bg: rgba(13, 19, 32, 0.78);
+      --card-clear: rgba(13, 19, 32, 0.24);
+      --line-fine: rgba(226, 232, 240, 0.16);
+      --line-gala: rgba(125, 211, 252, 0.36);
+      --sapphire: #38bdf8;
+      --silver: #e2e8f0;
+      --ivory: #f8fafc;
+      --muted: #94a3b8;
     }
 
     * { box-sizing: border-box; }
@@ -25,108 +27,108 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ivory);
       background:
-        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
-        radial-gradient(ellipse 55% 40% at 15% 85%, rgba(14, 165, 233, 0.09), transparent 70%),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-elevated) 100%);
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(56, 189, 248, 0.11), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 85% 90%, rgba(30, 64, 175, 0.14), transparent 72%),
+        linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-velvet) 100%);
       overflow-x: hidden;
     }
 
-    /* Sutil textura de trazo fino */
-    .subtle-pattern {
+    .gala-veil {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.05;
       background-image:
-        repeating-linear-gradient(45deg, #bae6fd 0 1px, transparent 1px 22px),
-        repeating-linear-gradient(-45deg, #bae6fd 0 1px, transparent 1px 22px);
+        linear-gradient(to right, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
 
-    /* SOBRE DE CARTA ELEGANTE */
-    .envelope-screen {
+    /* SOBRE DE GALA AL ENTRAR */
+    .gala-envelope-layer {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 70;
       display: grid;
       place-items: center;
       padding: 24px;
-      background: radial-gradient(circle at 50% 45%, rgba(15, 28, 54, 0.94), #03060c 78%);
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      background: radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.95), #030509 80%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
-    .envelope-screen.is-hidden {
+    .gala-envelope-layer.is-dismissed {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .envelope-container {
+    .gala-envelope-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       text-align: center;
     }
 
-    .envelope-card {
+    .gala-envelope {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10.5;
-      border-radius: 16px;
-      background: linear-gradient(155deg, #0e1b33, #070d1a);
-      border: 1px solid rgba(186, 230, 253, 0.35);
+      aspect-ratio: 16 / 10.2;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #111a2e, #070b14);
+      border: 1px solid rgba(226, 232, 240, 0.34);
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.75),
-        0 0 0 1px rgba(56, 189, 248, 0.12) inset;
+        0 28px 70px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(56, 189, 248, 0.14) inset;
       cursor: pointer;
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .envelope-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(186, 230, 253, 0.65);
+    .gala-envelope:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.65);
       box-shadow:
-        0 28px 68px rgba(0, 0, 0, 0.85),
-        0 0 32px rgba(56, 189, 248, 0.16);
+        0 32px 76px rgba(0, 0, 0, 0.88),
+        0 0 36px rgba(56, 189, 248, 0.16);
     }
 
-    .envelope-top-flap {
+    .gala-flap {
       position: absolute;
       inset: 0 0 auto 0;
       height: 55%;
-      background: linear-gradient(180deg, #152747, #0b1529);
+      background: linear-gradient(180deg, #182540, #0c1324);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(248, 250, 252, 0.16);
       transform-origin: top center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 3;
     }
 
-    .envelope-card.open .envelope-top-flap {
+    .gala-envelope.is-open .gala-flap {
       transform: rotateX(175deg);
     }
 
-    .envelope-wax {
+    .gala-seal {
       position: absolute;
       left: 50%;
-      top: 47%;
+      top: 48%;
       transform: translate(-50%, -50%);
       z-index: 4;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
-      background: rgba(9, 17, 32, 0.92);
-      border: 1px solid rgba(186, 230, 253, 0.55);
-      color: var(--accent-soft);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      background: #080d18;
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      color: var(--ivory);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
     }
 
-    .envelope-inner {
+    .gala-envelope-inside {
       position: relative;
       z-index: 2;
       height: 100%;
@@ -135,136 +137,141 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      gap: 6px;
+      gap: 4px;
     }
 
-    .envelope-kicker {
-      font-size: 0.68rem;
-      letter-spacing: 0.24em;
+    .gala-mini-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .envelope-title {
-      font-size: 1.3rem;
+    .gala-env-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--text-primary);
-    }
-
-    .envelope-sub {
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      color: var(--accent-soft);
-    }
-
-    .envelope-prompt {
-      margin-top: 16px;
-      font-size: 0.82rem;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: var(--ivory);
     }
 
-    /* ESTRUCTURA PRINCIPAL EN 3 COLUMNAS */
-    .page-shell {
+    .gala-env-date {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      color: #bae6fd;
+    }
+
+    .gala-tap-hint {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* CONTENEDOR PRINCIPAL EN 3 COLUMNAS */
+    .gala-main {
       position: relative;
       z-index: 1;
-      max-width: 1280px;
+      max-width: 1300px;
       margin: 0 auto;
-      padding: 36px 20px 72px;
+      padding: 40px 20px 76px;
     }
 
-    .columns-grid {
+    .gala-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr 1fr;
-      gap: 22px;
+      grid-template-columns: 1fr 1.18fr 1fr;
+      gap: 24px;
       align-items: start;
     }
 
     @media (max-width: 1024px) {
-      .columns-grid {
+      .gala-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .col-stack {
+    .gala-col {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
     }
 
-    .elegant-card {
+    .gala-panel {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      border: 1px solid var(--line-fine);
       backdrop-filter: blur(14px);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .elegant-card:hover {
-      border-color: var(--border-accent);
+    .gala-panel:hover {
+      border-color: var(--line-gala);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6), 0 0 28px rgba(56, 189, 248, 0.08);
     }
 
     /* CONTENEDOR TRANSPARENTE CENTRAL PARA IMAGEN DE TÍTULO */
-    .title-glass {
-      border-radius: 18px;
+    .title-transparent-frame {
+      border-radius: 16px;
       padding: 20px;
-      background: var(--surface-clear);
-      border: 1px solid rgba(186, 230, 253, 0.28);
-      backdrop-filter: blur(6px);
+      background: var(--card-clear);
+      border: 1px solid rgba(226, 232, 240, 0.26);
+      backdrop-filter: blur(5px);
       text-align: center;
     }
 
-    .title-stage {
-      min-height: 120px;
+    .title-canvas {
+      min-height: 124px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 6px;
     }
 
-    .title-stage img {
+    .title-canvas img {
       max-width: 100%;
-      max-height: 195px;
+      max-height: 200px;
       object-fit: contain;
       border-radius: 10px;
     }
 
-    .title-fallback h1 {
+    .title-editorial h1 {
       margin: 0;
-      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--text-primary);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      color: var(--ivory);
     }
 
-    .title-fallback .edition {
+    .title-editorial .subtitle-gala {
       margin-top: 6px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #bae6fd;
+    }
+
+    .kicker {
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent-soft);
-    }
-
-    .section-eyebrow {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
+      color: var(--sapphire);
       margin-bottom: 6px;
     }
 
     h2 {
       margin: 0 0 12px;
-      font-size: 1.12rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--text-primary);
+      letter-spacing: 0.03em;
+      color: var(--ivory);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -274,94 +281,97 @@
     p {
       margin: 0 0 10px;
       font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--gold-mist);
+      line-height: 1.62;
+      color: var(--silver);
     }
 
-    .muted {
-      color: var(--text-muted);
+    .note-text {
       font-size: 0.84rem;
+      color: var(--muted);
     }
 
-    .divider {
+    .hairline {
       height: 1px;
-      background: rgba(148, 163, 184, 0.16);
-      margin: 14px 0;
+      background: var(--line-fine);
+      margin: 16px 0;
     }
 
-    /* CONTADOR ELEGANTE */
-    .countdown-row {
+    /* CONTADOR DE GALA */
+    .timer-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    .time-unit {
-      padding: 14px 8px;
+    .timer-box {
+      padding: 14px 6px;
       border-radius: 12px;
-      background: rgba(4, 7, 15, 0.65);
-      border: 1px solid rgba(186, 230, 253, 0.22);
+      background: rgba(5, 7, 12, 0.72);
+      border: 1px solid rgba(226, 232, 240, 0.18);
       text-align: center;
     }
 
-    .time-unit .val {
+    .timer-box .num {
       display: block;
-      font-size: 1.45rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.7rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
+      color: var(--ivory);
+      line-height: 1.1;
     }
 
-    .time-unit .label {
-      margin-top: 2px;
+    .timer-box .unit {
+      margin-top: 4px;
       display: block;
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .btn-group {
+    .actions-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 14px;
     }
 
-    .btn-refined {
+    .gala-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 9px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(186, 230, 253, 0.28);
-      background: rgba(56, 189, 248, 0.08);
-      color: var(--text-primary);
-      font-size: 0.8rem;
+      border: 1px solid rgba(226, 232, 240, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory);
+      font-size: 0.78rem;
       font-weight: 600;
+      letter-spacing: 0.03em;
       text-decoration: none;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .btn-refined:hover {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: var(--accent);
+    .gala-btn:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(125, 211, 252, 0.55);
       transform: translateY(-1px);
     }
 
-    .btn-refined.sm {
+    .gala-btn.compact {
       padding: 6px 11px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
     }
 
     .map-frame {
       margin-top: 14px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background: #060b16;
+      border: 1px solid var(--line-fine);
+      background: #060911;
     }
 
     .map-frame iframe {
@@ -371,43 +381,43 @@
       border: 0;
     }
 
-    .media-grid {
+    .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-top: 14px;
     }
 
-    .media-item {
+    .gallery-card {
       position: relative;
       border-radius: 10px;
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background: #060b16;
+      border: 1px solid var(--line-fine);
+      background: #060911;
       aspect-ratio: 4 / 3;
       cursor: pointer;
     }
 
-    .media-item img {
+    .gallery-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease;
     }
 
-    .media-item:hover img {
+    .gallery-card:hover img {
       transform: scale(1.04);
     }
 
-    .media-caption {
+    .gallery-cap {
       position: absolute;
       inset-x: 0;
       bottom: 0;
       padding: 6px 8px;
       font-size: 0.72rem;
-      color: var(--text-primary);
-      background: linear-gradient(180deg, transparent, rgba(4, 7, 15, 0.88));
+      color: var(--ivory);
+      background: linear-gradient(180deg, transparent, rgba(5, 7, 12, 0.9));
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -420,195 +430,195 @@
       margin-top: 12px;
     }
 
-    .check-row {
+    .check-item {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(4, 7, 15, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(5, 7, 12, 0.52);
+      border: 1px solid rgba(226, 232, 240, 0.12);
       font-size: 0.85rem;
-      color: var(--gold-mist);
+      color: var(--silver);
       cursor: pointer;
       transition: border-color 0.2s ease;
     }
 
-    .check-row:hover {
-      border-color: rgba(186, 230, 253, 0.32);
+    .check-item:hover {
+      border-color: rgba(125, 211, 252, 0.35);
     }
 
-    .check-row input {
-      accent-color: var(--accent);
+    .check-item input {
+      accent-color: var(--sapphire);
       transform: scale(1.1);
     }
 
-    .check-row.is-done span {
+    .check-item.is-checked span {
       text-decoration: line-through;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .lightbox {
+    .viewer-modal {
       position: fixed;
       inset: 0;
-      z-index: 80;
+      z-index: 85;
       display: none;
       place-items: center;
       padding: 20px;
-      background: rgba(3, 6, 12, 0.88);
+      background: rgba(3, 5, 9, 0.9);
       backdrop-filter: blur(8px);
     }
 
-    .lightbox.is-open {
+    .viewer-modal.is-open {
       display: grid;
     }
 
-    .lightbox-panel {
+    .viewer-box {
       position: relative;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
       padding: 16px;
       border-radius: 16px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-accent);
+      background: var(--bg-velvet);
+      border: 1px solid var(--line-gala);
       text-align: center;
     }
 
-    .lightbox-panel img {
+    .viewer-box img {
       width: 100%;
       max-height: 72vh;
       object-fit: contain;
       border-radius: 10px;
     }
 
-    .lightbox-close {
+    .viewer-close {
       position: absolute;
       top: 12px;
       right: 12px;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      background: rgba(4, 7, 15, 0.85);
-      color: var(--text-primary);
+      border: 1px solid var(--line-fine);
+      background: rgba(5, 7, 12, 0.88);
+      color: var(--ivory);
       cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="subtle-pattern" aria-hidden="true"></div>
+  <div class="gala-veil" aria-hidden="true"></div>
 
-  <!-- SOBRE DE ENTRADA -->
-  <div class="envelope-screen" id="envelope-screen">
-    <div class="envelope-container">
-      <div class="envelope-card" id="envelope-card" role="button" tabindex="0" aria-label="Abrir invitación">
-        <div class="envelope-top-flap"></div>
-        <div class="envelope-wax">Abrir</div>
-        <div class="envelope-inner">
-          <span class="envelope-kicker">Invitación · Cohorte ISSET</span>
-          <span class="envelope-title">MIPETÓN ISSET</span>
-          <span class="envelope-sub">La Última Guardia · 09 · 01 · 2027</span>
+  <!-- SOBRE DE GALA AL ENTRAR -->
+  <div class="gala-envelope-layer" id="gala-envelope-layer">
+    <div class="gala-envelope-box">
+      <div class="gala-envelope" id="gala-envelope" role="button" tabindex="0" aria-label="Abrir invitación de gala">
+        <div class="gala-flap"></div>
+        <div class="gala-seal">Gala · Abrir</div>
+        <div class="gala-envelope-inside">
+          <span class="gala-mini-label">Cohorte ISSET</span>
+          <span class="gala-env-title">MIPETÓN ISSET</span>
+          <span class="gala-env-date">La Última Guardia · 09 · 01 · 2027</span>
         </div>
       </div>
-      <div class="envelope-prompt">Toca el sobre para ver los detalles</div>
+      <div class="gala-tap-hint">Toca el sobre para abrir la invitación</div>
     </div>
   </div>
 
-  <!-- CONTENIDO EN 3 COLUMNAS -->
-  <main class="page-shell">
-    <div class="columns-grid">
+  <!-- 3 COLUMNAS DE GALA -->
+  <main class="gala-main">
+    <div class="gala-grid">
 
-      <!-- COLUMNA IZQUIERDA: LUGAR -->
-      <section class="elegant-card">
-        <div class="section-eyebrow">Ubicación</div>
+      <!-- IZQUIERDA: LUGAR -->
+      <section class="gala-panel">
+        <div class="kicker">Ubicación</div>
         <h2>Lugar del Evento</h2>
-        <p><strong style="color:#ffffff;">Palapa la Victoria</strong></p>
-        <p class="muted">Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.</p>
+        <p><strong style="color:#f8fafc;">Palapa la Victoria</strong></p>
+        <p class="note-text">Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.</p>
 
-        <div class="btn-group">
-          <a class="btn-refined" href="https://maps.app.goo.gl/PdgS3na66izhJSx48" target="_blank" rel="noopener">Abrir en Maps</a>
-          <button type="button" class="btn-refined" id="copy-address">Copiar dirección</button>
-          <label class="btn-refined" for="upload-place">Subir foto del lugar</label>
-          <input type="file" id="upload-place" accept="image/*" hidden />
+        <div class="actions-row">
+          <a class="gala-btn" href="https://maps.app.goo.gl/PdgS3na66izhJSx48" target="_blank" rel="noopener">Abrir en Maps</a>
+          <button type="button" class="gala-btn" id="btn-copy-dir">Copiar dirección</button>
+          <label class="gala-btn" for="file-place">Subir foto del lugar</label>
+          <input type="file" id="file-place" accept="image/*" hidden />
         </div>
 
         <div class="map-frame">
           <iframe
-            title="Mapa Palapa la Victoria"
+            title="Mapa Palapa la Victoria Villahermosa"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=Palapa+la+Victoria,+Calle+20+de+Noviembre,+Plutarco+Elias+Calles,+86170+Villahermosa,+Tab.&output=embed">
           </iframe>
         </div>
 
-        <div class="media-grid" id="place-grid"></div>
+        <div class="gallery-grid" id="grid-place"></div>
       </section>
 
-      <!-- COLUMNA CENTRAL: CONTENEDOR TRANSPARENTE DE TÍTULO + CONTADOR -->
-      <div class="col-stack">
-        <div class="title-glass">
-          <div class="title-stage">
-            <img id="title-image" src="img/titulo-mipeton.png" alt="MIPETÓN ISSET · La Última Guardia" style="display:none;" />
-            <div class="title-fallback" id="title-fallback">
+      <!-- CENTRO: CONTENEDOR TRANSPARENTE DE TÍTULO + CONTADOR -->
+      <div class="gala-col">
+        <div class="title-transparent-frame">
+          <div class="title-canvas">
+            <img id="gala-title-img" src="img/titulo-mipeton.png" alt="MIPETÓN ISSET · La Última Guardia" style="display:none;" />
+            <div class="title-editorial" id="gala-title-fallback">
               <h1>MIPETÓN ISSET</h1>
-              <div class="edition">La Última Guardia</div>
+              <div class="subtitle-gala">La Última Guardia</div>
             </div>
           </div>
-          <div class="btn-group" style="justify-content:center;margin-top:8px;">
-            <label class="btn-refined sm" for="upload-title">Imagen de título</label>
-            <input type="file" id="upload-title" accept="image/*" hidden />
+          <div class="actions-row" style="justify-content:center;margin-top:8px;">
+            <label class="gala-btn compact" for="file-title">Imagen de título</label>
+            <input type="file" id="file-title" accept="image/*" hidden />
           </div>
         </div>
 
-        <section class="elegant-card" style="text-align:center;">
-          <div class="section-eyebrow">Fecha del Evento</div>
-          <p style="font-size:1.1rem;font-weight:700;color:#ffffff;margin-bottom:4px;">
+        <section class="gala-panel" style="text-align:center;">
+          <div class="kicker">Noche de Gala</div>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:700;color:#f8fafc;margin-bottom:2px;">
             Sábado 09 de Enero de 2027
           </p>
-          <p class="muted">Cuenta regresiva</p>
+          <p class="note-text">Cuenta regresiva</p>
 
-          <div class="countdown-row" aria-live="polite">
-            <div class="time-unit"><span class="val" id="days">00</span><span class="label">Días</span></div>
-            <div class="time-unit"><span class="val" id="hours">00</span><span class="label">Horas</span></div>
-            <div class="time-unit"><span class="val" id="minutes">00</span><span class="label">Min</span></div>
-            <div class="time-unit"><span class="val" id="seconds">00</span><span class="label">Seg</span></div>
+          <div class="timer-grid" aria-live="polite">
+            <div class="timer-box"><span class="num" id="t-days">00</span><span class="unit">Días</span></div>
+            <div class="timer-box"><span class="num" id="t-hrs">00</span><span class="unit">Horas</span></div>
+            <div class="timer-box"><span class="num" id="t-min">00</span><span class="unit">Min</span></div>
+            <div class="timer-box"><span class="num" id="t-sec">00</span><span class="unit">Seg</span></div>
           </div>
 
-          <div class="divider"></div>
+          <div class="hairline"></div>
 
-          <div class="btn-group" style="justify-content:center;margin-top:0;">
-            <button type="button" class="btn-refined" id="share-whatsapp">Compartir invitación</button>
-            <button type="button" class="btn-refined" id="download-calendar">Añadir a calendario</button>
+          <div class="actions-row" style="justify-content:center;margin-top:0;">
+            <button type="button" class="gala-btn" id="btn-share">Compartir por WhatsApp</button>
+            <button type="button" class="gala-btn" id="btn-calendar">Agregar a calendario</button>
           </div>
         </section>
       </div>
 
-      <!-- COLUMNA DERECHA: DRESS CODE + LLEVA TU CONSUMO -->
-      <div class="col-stack">
-        <section class="elegant-card">
-          <div class="section-eyebrow">Estilo</div>
+      <!-- DERECHA: DRESS CODE + LLEVA TU CONSUMO -->
+      <div class="gala-col">
+        <section class="gala-panel">
+          <div class="kicker">Etiqueta</div>
           <h2>
             <span>Dress Code</span>
-            <label class="btn-refined sm" for="upload-dress">+ Imagen</label>
-            <input type="file" id="upload-dress" accept="image/*" hidden />
+            <label class="gala-btn compact" for="file-dress">+ Imagen</label>
+            <input type="file" id="file-dress" accept="image/*" hidden />
           </h2>
           <p>
-            Paleta en <strong>azul, cian, blanco o negro</strong> con toques de brillo y calzado cómodo. Toca cualquier imagen para ampliarla.
+            Acentos en <strong>azul noche, cian, blanco o negro</strong> con un toque de brillo elegante y calzado cómodo. Toca cada imagen para ampliarla.
           </p>
-          <div class="media-grid" id="dress-grid"></div>
+          <div class="gallery-grid" id="grid-dress"></div>
         </section>
 
-        <section class="elegant-card">
-          <div class="section-eyebrow">Dinámica</div>
+        <section class="gala-panel">
+          <div class="kicker">Hospitalidad</div>
           <h2>Lleva tu Consumo</h2>
           <p>
-            Cada invitado lleva lo que desee consumir y compartir. Marca lo que ya tengas listo:
+            Dinámica de consumo propio: cada asistente lleva lo que desee beber o compartir.
           </p>
-          <div class="checklist" id="consume-list">
-            <label class="check-row"><input type="checkbox" /> <span>Bebidas de tu preferencia</span></label>
-            <label class="check-row"><input type="checkbox" /> <span>Hielos o hielera (si aplica)</span></label>
-            <label class="check-row"><input type="checkbox" /> <span>Botana para compartir</span></label>
-            <label class="check-row"><input type="checkbox" /> <span>Vaso o termo e identificación</span></label>
+          <div class="checklist" id="checklist-consumo">
+            <label class="check-item"><input type="checkbox" /> <span>Bebidas de tu preferencia</span></label>
+            <label class="check-item"><input type="checkbox" /> <span>Hielos o hielera (si aplica)</span></label>
+            <label class="check-item"><input type="checkbox" /> <span>Botana para compartir</span></label>
+            <label class="check-item"><input type="checkbox" /> <span>Vaso o termo e identificación</span></label>
           </div>
         </section>
       </div>
@@ -616,32 +626,32 @@
     </div>
   </main>
 
-  <!-- VISOR DE IMÁGENES -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <div class="lightbox-panel">
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar">✕</button>
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-text" class="muted" style="margin-top:10px;"></p>
+  <!-- VISOR AMPLIADO -->
+  <div class="viewer-modal" id="viewer-modal" role="dialog" aria-modal="true">
+    <div class="viewer-box">
+      <button type="button" class="viewer-close" id="viewer-close" aria-label="Cerrar">✕</button>
+      <img id="viewer-img" src="" alt="" />
+      <p id="viewer-cap" class="note-text" style="margin-top:10px;"></p>
     </div>
   </div>
 
   <script>
-    const screenEl = document.getElementById("envelope-screen");
-    const cardEl = document.getElementById("envelope-card");
+    const envLayer = document.getElementById("gala-envelope-layer");
+    const envCard = document.getElementById("gala-envelope");
 
-    function unlockInvitation() {
-      cardEl.classList.add("open");
-      setTimeout(() => screenEl.classList.add("is-hidden"), 420);
+    function openGalaEnvelope() {
+      envCard.classList.add("is-open");
+      setTimeout(() => envLayer.classList.add("is-dismissed"), 450);
     }
-    cardEl.addEventListener("click", unlockInvitation);
-    cardEl.addEventListener("keydown", (e) => {
+    envCard.addEventListener("click", openGalaEnvelope);
+    envCard.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        unlockInvitation();
+        openGalaEnvelope();
       }
     });
 
-    function toCompressedDataUrl(file, maxWidth = 900, quality = 0.78) {
+    function compressPhoto(file, maxWidth = 900, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = reject;
@@ -667,12 +677,12 @@
       });
     }
 
-    const TITLE_KEY = "mipe_elegante_title_v1";
-    const titleImg = document.getElementById("title-image");
-    const titleFallback = document.getElementById("title-fallback");
-    const uploadTitle = document.getElementById("upload-title");
+    const TITLE_STORAGE = "gala_mipeton_title_v1";
+    const titleImg = document.getElementById("gala-title-img");
+    const titleFallback = document.getElementById("gala-title-fallback");
+    const fileTitle = document.getElementById("file-title");
 
-    function setTitleImage(src) {
+    function applyTitleImg(src) {
       if (!src) return;
       titleImg.src = src;
       titleImg.style.display = "block";
@@ -686,78 +696,78 @@
       }
     });
     titleImg.addEventListener("error", () => {
-      const saved = localStorage.getItem(TITLE_KEY);
+      const saved = localStorage.getItem(TITLE_STORAGE);
       if (saved && titleImg.src !== saved) {
-        setTitleImage(saved);
+        applyTitleImg(saved);
       } else {
         titleImg.style.display = "none";
         titleFallback.style.display = "block";
       }
     });
 
-    const savedTitle = localStorage.getItem(TITLE_KEY);
-    if (savedTitle) setTitleImage(savedTitle);
+    const initialTitle = localStorage.getItem(TITLE_STORAGE);
+    if (initialTitle) applyTitleImg(initialTitle);
 
-    uploadTitle.addEventListener("change", async () => {
-      const file = uploadTitle.files && uploadTitle.files[0];
-      if (!file) return;
+    fileTitle.addEventListener("change", async () => {
+      const f = fileTitle.files && fileTitle.files[0];
+      if (!f) return;
       try {
-        const dataUrl = await toCompressedDataUrl(file, 960, 0.85);
-        localStorage.setItem(TITLE_KEY, dataUrl);
-        setTitleImage(dataUrl);
+        const out = await compressPhoto(f, 960, 0.85);
+        localStorage.setItem(TITLE_STORAGE, out);
+        applyTitleImg(out);
       } catch (_) {}
     });
 
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxText = document.getElementById("lightbox-text");
+    const modal = document.getElementById("viewer-modal");
+    const modalImg = document.getElementById("viewer-img");
+    const modalCap = document.getElementById("viewer-cap");
 
-    function openPreview(src, label) {
-      lightboxImg.src = src;
-      lightboxImg.alt = label || "";
-      lightboxText.textContent = label || "";
-      lightbox.classList.add("is-open");
+    function showPhotoModal(src, label) {
+      modalImg.src = src;
+      modalImg.alt = label || "";
+      modalCap.textContent = label || "";
+      modal.classList.add("is-open");
     }
-    document.getElementById("lightbox-close").addEventListener("click", () => lightbox.classList.remove("is-open"));
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.classList.remove("is-open");
+    document.getElementById("viewer-close").addEventListener("click", () => modal.classList.remove("is-open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("is-open");
     });
 
-    function initPhotoGallery(storageKey, container, inputEl, fallbackLabel) {
-      let list = [];
-      try { list = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (_) { list = []; }
+    function mountGallery(storageKey, gridEl, inputEl, fallbackCap) {
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (_) { items = []; }
 
-      function draw() {
-        container.innerHTML = "";
-        list.forEach((entry) => {
-          const box = document.createElement("div");
-          box.className = "media-item";
+      function renderCards() {
+        gridEl.innerHTML = "";
+        items.forEach((entry) => {
+          const card = document.createElement("div");
+          card.className = "gallery-card";
           const img = document.createElement("img");
           img.src = entry.src;
-          img.alt = entry.label || fallbackLabel;
+          img.alt = entry.label || fallbackCap;
           img.loading = "lazy";
           const cap = document.createElement("div");
-          cap.className = "media-caption";
-          cap.textContent = entry.label || fallbackLabel;
-          box.appendChild(img);
-          box.appendChild(cap);
-          box.addEventListener("click", () => openPreview(entry.src, entry.label || fallbackLabel));
-          container.appendChild(box);
+          cap.className = "gallery-cap";
+          cap.textContent = entry.label || fallbackCap;
+          card.appendChild(img);
+          card.appendChild(cap);
+          card.addEventListener("click", () => showPhotoModal(entry.src, entry.label || fallbackCap));
+          gridEl.appendChild(card);
         });
       }
 
-      draw();
+      renderCards();
 
       inputEl.addEventListener("change", async () => {
-        const file = inputEl.files && inputEl.files[0];
-        if (!file) return;
-        const label = prompt("Descripción corta de la imagen:", file.name.replace(/\.[^/.]+$/, "")) || fallbackLabel;
+        const f = inputEl.files && inputEl.files[0];
+        if (!f) return;
+        const label = prompt("Etiqueta de la imagen:", f.name.replace(/\.[^/.]+$/, "")) || fallbackCap;
         try {
-          const src = await toCompressedDataUrl(file, 800, 0.75);
-          list.push({ src, label });
-          if (list.length > 10) list = list.slice(-10);
-          localStorage.setItem(storageKey, JSON.stringify(list));
-          draw();
+          const src = await compressPhoto(f, 800, 0.75);
+          items.push({ src, label });
+          if (items.length > 10) items = items.slice(-10);
+          localStorage.setItem(storageKey, JSON.stringify(items));
+          renderCards();
         } catch (_) {
           alert("No se pudo guardar la imagen.");
         } finally {
@@ -766,53 +776,53 @@
       });
     }
 
-    initPhotoGallery("mipe_elegante_place_v1", document.getElementById("place-grid"), document.getElementById("upload-place"), "Palapa la Victoria");
-    initPhotoGallery("mipe_elegante_dress_v1", document.getElementById("dress-grid"), document.getElementById("upload-dress"), "Dress Code");
+    mountGallery("gala_mipeton_place_v1", document.getElementById("grid-place"), document.getElementById("file-place"), "Palapa la Victoria");
+    mountGallery("gala_mipeton_dress_v1", document.getElementById("grid-dress"), document.getElementById("file-dress"), "Dress Code");
 
-    const eventDate = new Date("2027-01-09T20:00:00-06:00").getTime();
-    function updateTimer() {
-      const diff = Math.max(0, eventDate - Date.now());
-      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    const galaTarget = new Date("2027-01-09T20:00:00-06:00").getTime();
+    function runCountdown() {
+      const diff = Math.max(0, galaTarget - Date.now());
+      document.getElementById("t-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("t-hrs").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("t-min").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("t-sec").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
     }
-    updateTimer();
-    setInterval(updateTimer, 1000);
+    runCountdown();
+    setInterval(runCountdown, 1000);
 
-    document.querySelectorAll("#consume-list .check-row input").forEach((input) => {
-      input.addEventListener("change", () => input.closest(".check-row").classList.toggle("is-done", input.checked));
+    document.querySelectorAll("#checklist-consumo .check-item input").forEach((box) => {
+      box.addEventListener("change", () => box.closest(".check-item").classList.toggle("is-checked", box.checked));
     });
 
-    const addressFull = "Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab. — https://maps.app.goo.gl/PdgS3na66izhJSx48";
-    document.getElementById("copy-address").addEventListener("click", async (e) => {
+    const locDetails = "Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab. — https://maps.app.goo.gl/PdgS3na66izhJSx48";
+    document.getElementById("btn-copy-dir").addEventListener("click", async (e) => {
       try {
-        await navigator.clipboard.writeText(addressFull);
+        await navigator.clipboard.writeText(locDetails);
         e.target.textContent = "Copiada";
         setTimeout(() => (e.target.textContent = "Copiar dirección"), 1600);
       } catch (_) {
-        alert(addressFull);
+        alert(locDetails);
       }
     });
 
-    document.getElementById("share-whatsapp").addEventListener("click", () => {
-      const text = `MIPETÓN ISSET · La Última Guardia\n09 de enero de 2027\nPalapa la Victoria, Villahermosa, Tab.\nhttps://maps.app.goo.gl/PdgS3na66izhJSx48\nDress code: Azul, cian, blanco o negro con brillos\nLleva tu consumo\n${window.location.href}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    document.getElementById("btn-share").addEventListener("click", () => {
+      const msg = `MIPETÓN ISSET · La Última Guardia\n09 de enero de 2027\nPalapa la Victoria, Villahermosa, Tab.\nhttps://maps.app.goo.gl/PdgS3na66izhJSx48\nDress code: Azul noche, cian, blanco o negro con brillos\nLleva tu consumo\n${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
-    document.getElementById("download-calendar").addEventListener("click", () => {
-      const start = new Date("2027-01-09T20:00:00-06:00");
-      const end = new Date(start.getTime() + 5 * 3600000);
-      const stamp = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    document.getElementById("btn-calendar").addEventListener("click", () => {
+      const s = new Date("2027-01-09T20:00:00-06:00");
+      const e = new Date(s.getTime() + 5 * 3600000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "BEGIN:VEVENT",
         "SUMMARY:MIPETÓN ISSET · La Última Guardia",
-        `DTSTART:${stamp(start)}`,
-        `DTEND:${stamp(end)}`,
+        `DTSTART:${fmt(s)}`,
+        `DTEND:${fmt(e)}`,
         "LOCATION:Palapa la Victoria, Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.",
-        "DESCRIPTION:Dress code azul, cian, blanco o negro con brillos. Lleva tu consumo.",
+        "DESCRIPTION:Dress code azul noche, cian, blanco o negro con brillos. Lleva tu consumo.",
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
