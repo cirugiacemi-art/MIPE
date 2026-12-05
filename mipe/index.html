@@ -174,4 +174,928 @@
       left: 0;
       right: 0;
       height: 58%;
-      background: linear-gradient(180deg, var(--sobre-vino-claro) 0%, var(--sobre
+      background: linear-gradient(180deg, var(--sobre-vino-claro) 0%, var(--sobre-vino) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.25s;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .sello-dorado {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, var(--oro-brillo) 0%, var(--oro) 58%, var(--oro-oscuro) 100%);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(72, 48, 4, 0.65);
+      border: 2px solid rgba(255, 241, 184, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .sello-dorado::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(88, 56, 5, 0.55);
+      pointer-events: none;
+    }
+
+    .sello-dorado span {
+      font-family: 'Cinzel', serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #3b2404;
+      text-shadow: 0 1px 0 rgba(255, 243, 196, 0.7);
+      line-height: 1;
+      transform: translateY(1px);
+      pointer-events: none;
+    }
+
+    .escena-sobre.abierto .solapa-superior {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .escena-sobre.abierto .sello-dorado {
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .escena-sobre.abierto .carta-emergente {
+      transform: translateY(-62%);
+      z-index: 7;
+    }
+
+    /* =====================================================================
+       2. FONDO ROJO ESTÁTICO DE ALFOMBRA ROJA CON OBJETOS REALISTAS
+       ===================================================================== */
+    #invitacion-principal {
+      display: none;
+      opacity: 0;
+      min-height: 100dvh;
+      position: relative;
+      transition: opacity 0.65s ease;
+    }
+
+    #invitacion-principal.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    .alfombra-roja-fija {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #6e0815;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* =====================================================================
+       3. CONTENEDOR MÓVIL PRINCIPAL Y SECCIONES TIPO CARTA BEIGE
+       ===================================================================== */
+    .contenedor-movil {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .zona-banner-transparente {
+      width: 100%;
+      min-height: 140px;
+      background: transparent;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .zona-banner-transparente img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45));
+    }
+
+    .placeholder-banner {
+      width: 100%;
+      min-height: 140px;
+      border: 1.5px dashed rgba(245, 223, 138, 0.65);
+      border-radius: 14px;
+      background: rgba(20, 4, 8, 0.32);
+      color: #fff3d1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      gap: 6px;
+    }
+
+    .placeholder-banner strong {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      color: var(--oro-brillo);
+    }
+
+    .placeholder-banner span {
+      font-size: 0.78rem;
+      opacity: 0.88;
+    }
+
+    .tarjeta-beige {
+      background: linear-gradient(175deg, #fbf5e8 0%, var(--carta-beige) 52%, var(--carta-beige-2) 100%);
+      border-radius: 14px;
+      padding: 24px 18px;
+      box-shadow: var(--sombra-fuerte), inset 0 0 0 1px rgba(212, 175, 55, 0.55);
+      border: 2px solid rgba(154, 119, 22, 0.45);
+      position: relative;
+    }
+
+    .tarjeta-beige::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(110, 18, 34, 0.18);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .titulo-seccion {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 5.2vw, 1.55rem);
+      font-weight: 700;
+      text-align: center;
+      color: var(--acento-vino);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .divisor-dorado {
+      width: 84px;
+      height: 2px;
+      margin: 0 auto 16px;
+      background: linear-gradient(90deg, transparent, var(--oro), transparent);
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-ubicacion {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+    }
+
+    .nombre-lugar {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--tinta);
+      margin-bottom: 4px;
+    }
+
+    .direccion-exacta {
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: var(--tinta-suave);
+    }
+
+    .marco-mapa {
+      position: relative;
+      z-index: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(110, 18, 34, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      margin-bottom: 18px;
+    }
+
+    #mapa-palapa {
+      width: 100%;
+      height: 230px;
+      z-index: 1;
+    }
+
+    .barra-mapa {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: rgba(250, 243, 228, 0.95);
+      border-top: 1px solid rgba(110, 18, 34, 0.15);
+      font-size: 0.78rem;
+    }
+
+    .btn-capa-mapa,
+    .btn-como-llegar {
+      border: 1px solid rgba(110, 18, 34, 0.35);
+      background: #fff;
+      color: var(--acento-vino);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-como-llegar {
+      background: var(--acento-vino);
+      color: #fff8e7;
+      border-color: var(--acento-vino);
+    }
+
+    /* =====================================================================
+       4. FOTOS DEL LUGAR: 2 ARRIBA Y 2 ABAJO, CONTENEDORES TRANSPARENTES
+       ===================================================================== */
+    .grid-lugar-2x2 {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .contenedor-foto-transparente {
+      background: transparent;
+      border: 1.5px dashed rgba(110, 18, 34, 0.42);
+      border-radius: 10px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .contenedor-foto-transparente:active {
+      transform: scale(0.97);
+    }
+
+    .contenedor-foto-transparente img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .aviso-foto-vacia {
+      font-size: 0.7rem;
+      color: var(--tinta-suave);
+      text-align: center;
+      padding: 8px;
+      line-height: 1.3;
+    }
+
+    /* =====================================================================
+       5. ANUNCIO CONSUMO PROPIO
+       ===================================================================== */
+    .texto-consumo {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.52;
+      color: var(--tinta);
+    }
+
+    .badge-consumo {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(110, 18, 34, 0.1);
+      border: 1px solid rgba(110, 18, 34, 0.3);
+      color: var(--acento-vino);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    /* =====================================================================
+       6. DRESS CODE: CONTENEDORES TRANSPARENTES PEQUEÑOS DESORDENADOS
+       ===================================================================== */
+    .texto-dresscode {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--tinta-suave);
+      margin-bottom: 18px;
+    }
+
+    .collage-desordenado-dress {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px 14px;
+      padding: 8px 4px 12px;
+    }
+
+    .item-dress-desordenado {
+      width: 96px;
+      height: 112px;
+      background: transparent;
+      border: 1.5px dashed rgba(110, 18, 34, 0.45);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px));
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .item-dress-desordenado:hover,
+    .item-dress-desordenado:active {
+      transform: rotate(0deg) translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+      z-index: 5;
+    }
+
+    .item-dress-desordenado img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-dress-desordenado:nth-child(1) { --rot: -7deg; --ty: 4px; }
+    .item-dress-desordenado:nth-child(2) { --rot: 5deg;  --ty: -5px; }
+    .item-dress-desordenado:nth-child(3) { --rot: -4deg; --ty: 6px; }
+    .item-dress-desordenado:nth-child(4) { --rot: 8deg;  --ty: -3px; }
+    .item-dress-desordenado:nth-child(5) { --rot: -6deg; --ty: 3px; }
+    .item-dress-desordenado:nth-child(6) { --rot: 4deg;  --ty: -6px; }
+
+    /* =====================================================================
+       7. CIERRE FINAL DE LA CARTA
+       ===================================================================== */
+    .cierre-carta {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(110, 18, 34, 0.22);
+      text-align: center;
+    }
+
+    .frase-final-elegante {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 9.5vw, 2.85rem);
+      color: var(--acento-vino);
+      line-height: 1.25;
+      font-weight: 400;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    /* =====================================================================
+       8. LIGHTBOX / MODAL PARA EXPANDIR IMÁGENES AL TOCAR
+       ===================================================================== */
+    #lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #lightbox-modal.abierto {
+      display: flex;
+    }
+
+    #lightbox-modal img {
+      max-width: 95vw;
+      max-height: 85dvh;
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      object-fit: contain;
+    }
+
+    .btn-cerrar-lightbox {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 223, 138, 0.7);
+      background: rgba(20, 20, 20, 0.85);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PASO 1: FONDO NEGRO + SOBRE ROJO VINO + SELLO DORADO CON "M" -->
+  <section id="intro-sobre" aria-label="Abrir invitación">
+    <p class="instruccion-sobre">Toca el sello para abrir la carta</p>
+
+    <div class="escena-sobre" id="sobre-interactivo" role="button" tabindex="0" aria-label="Abrir sobre de invitación" onclick="abrirSobreInvitacion(event)">
+      <div class="carta-emergente">
+        <div class="titulo-mini-carta">MIPETÓN ISSET</div>
+        <div class="sub-mini-carta">La carta se está desplegando...</div>
+      </div>
+
+      <div class="cuerpo-sobre">
+        <div class="solapa-izq"></div>
+        <div class="solapa-der"></div>
+        <div class="solapa-inferior"></div>
+      </div>
+
+      <div class="solapa-superior"></div>
+
+      <div class="sello-dorado" id="sello-m" role="button" tabindex="0" aria-label="Sello M para abrir sobre" onclick="abrirSobreInvitacion(event)">
+        <span>M</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASO 2: FONDO ROJO ESTÁTICO DE ALFOMBRA ROJA CON OBJETOS REALISTAS -->
+  <div class="alfombra-roja-fija" id="fondo-alfombra-roja" aria-hidden="true"></div>
+
+  <!-- PASO 3: CONTENIDO PRINCIPAL DE LA INVITACIÓN -->
+  <main id="invitacion-principal">
+    <div class="contenedor-movil">
+
+      <!-- Contenedor superior transparente para el banner PNG -->
+      <header class="zona-banner-transparente" id="contenedor-banner">
+        <img
+          src="banner.png"
+          alt="Banner MIPETÓN ISSET"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'"
+        />
+        <div class="placeholder-banner">
+          <strong>CONTENEDOR TRANSPARENTE PARA BANNER</strong>
+          <span>Sube tu imagen como <code>banner.png</code></span>
+        </div>
+      </header>
+
+      <!-- Carta beige principal: Mapa + Ubicación + 4 fotos (2 arriba, 2 abajo) -->
+      <section class="tarjeta-beige" aria-labelledby="titulo-ubicacion">
+        <h1 class="titulo-seccion" id="titulo-ubicacion">UBICACIÓN</h1>
+        <div class="divisor-dorado"></div>
+
+        <div class="info-ubicacion">
+          <p class="nombre-lugar">Palapa La Victoria</p>
+          <p class="direccion-exacta">
+            Calle 20 de Noviembre, Plutarco Elías Calles,<br />
+            86170 Villahermosa, Tab.
+          </p>
+        </div>
+
+        <div class="marco-mapa">
+          <div id="mapa-palapa"></div>
+          <div class="barra-mapa">
+            <button type="button" class="btn-capa-mapa" id="btn-cambiar-mapa">Vista Satélite</button>
+            <a
+              class="btn-como-llegar"
+              href="https://www.google.com/maps/search/?api=1&query=Palapa+La+Victoria+20+de+Noviembre+Plutarco+Elias+Calles+86170+Villahermosa+Tab"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir en Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="grid-lugar-2x2" id="galeria-lugar">
+          <div class="contenedor-foto-transparente" data-src="sede-1.jpg" onclick="abrirLightbox(this)">
+            <img src="sede-1.jpg" alt="Palapa La Victoria foto 1" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Foto lugar 1<br /><code>sede-1.jpg</code></span>
+          </div>
+
+          <div class="contenedor-foto-transparente" data-src="sede-2.jpg" onclick="abrirLightbox(this)">
+            <img src="sede-2.jpg" alt="Palapa La Victoria foto 2" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Foto lugar 2<br /><code>sede-2.jpg</code></span>
+          </div>
+
+          <div class="contenedor-foto-transparente" data-src="sede-3.jpg" onclick="abrirLightbox(this)">
+            <img src="sede-3.jpg" alt="Palapa La Victoria foto 3" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Foto lugar 3<br /><code>sede-3.jpg</code></span>
+          </div>
+
+          <div class="contenedor-foto-transparente" data-src="sede-4.jpg" onclick="abrirLightbox(this)">
+            <img src="sede-4.jpg" alt="Palapa La Victoria foto 4" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Foto lugar 4<br /><code>sede-4.jpg</code></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Anuncio de consumo propio -->
+      <section class="tarjeta-beige" aria-labelledby="titulo-consumo">
+        <h2 class="titulo-seccion" id="titulo-consumo">CONSUMO PROPIO</h2>
+        <div class="divisor-dorado"></div>
+        <div class="texto-consumo">
+          <div class="badge-consumo">AVISO IMPORTANTE</div>
+          <p>
+            El evento será de <strong>consumo propio</strong>. Cada asistente podrá llevar o adquirir lo que desee consumir durante la noche.
+          </p>
+        </div>
+      </section>
+
+      <!-- Dress code con contenedores transparentes pequeños y desordenados + cierre final -->
+      <section class="tarjeta-beige" aria-labelledby="titulo-dresscode">
+        <h2 class="titulo-seccion" id="titulo-dresscode">DRESS CODE</h2>
+        <div class="divisor-dorado"></div>
+
+        <p class="texto-dresscode">
+          Toca cualquiera de las imágenes de referencia para verla en grande.
+        </p>
+
+        <div class="collage-desordenado-dress" id="galeria-dresscode">
+          <div class="item-dress-desordenado" data-src="dress-1.jpg" onclick="abrirLightbox(this)">
+            <img src="dress-1.jpg" alt="Referencia vestuario 1" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Dress 1<br /><code>dress-1.jpg</code></span>
+          </div>
+
+          <div class="item-dress-desordenado" data-src="dress-2.jpg" onclick="abrirLightbox(this)">
+            <img src="dress-2.jpg" alt="Referencia vestuario 2" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Dress 2<br /><code>dress-2.jpg</code></span>
+          </div>
+
+          <div class="item-dress-desordenado" data-src="dress-3.jpg" onclick="abrirLightbox(this)">
+            <img src="dress-3.jpg" alt="Referencia vestuario 3" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Dress 3<br /><code>dress-3.jpg</code></span>
+          </div>
+
+          <div class="item-dress-desordenado" data-src="dress-4.jpg" onclick="abrirLightbox(this)">
+            <img src="dress-4.jpg" alt="Referencia vestuario 4" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Dress 4<br /><code>dress-4.jpg</code></span>
+          </div>
+
+          <div class="item-dress-desordenado" data-src="dress-5.jpg" onclick="abrirLightbox(this)">
+            <img src="dress-5.jpg" alt="Referencia vestuario 5" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Dress 5<br /><code>dress-5.jpg</code></span>
+          </div>
+
+          <div class="item-dress-desordenado" data-src="dress-6.jpg" onclick="abrirLightbox(this)">
+            <img src="dress-6.jpg" alt="Referencia vestuario 6" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <span class="aviso-foto-vacia">Dress 6<br /><code>dress-6.jpg</code></span>
+          </div>
+        </div>
+
+        <div class="cierre-carta">
+          <p class="frase-final-elegante">Te esperamos, no faltes</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Modal Lightbox para ampliar fotos al tocar -->
+  <div id="lightbox-modal" onclick="cerrarLightbox(event)" aria-hidden="true">
+    <button type="button" class="btn-cerrar-lightbox" aria-label="Cerrar imagen" onclick="cerrarLightbox(event)">×</button>
+    <img id="lightbox-img" src="" alt="Imagen ampliada" />
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    /* =====================================================================
+       A. GENERADOR DE FONDO ROJO ESTÁTICO CON JERINGAS, VASOS Y CONFETI
+       ===================================================================== */
+    function renderizarAlfombraRojaEstatica() {
+      const targetEl = document.getElementById('fondo-alfombra-roja');
+      if (!targetEl) return;
+
+      const canvas = document.createElement('canvas');
+      const w = Math.min(window.innerWidth || 430, 1280);
+      const h = Math.min(window.innerHeight || 900, 1600);
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
+      grad.addColorStop(0, '#930c1d');
+      grad.addColorStop(0.55, '#6d0714');
+      grad.addColorStop(1, '#44030b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 4500; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 160, 175, 0.035)' : 'rgba(20, 0, 4, 0.08)';
+        ctx.fillRect(x, y, 2, 1);
+      }
+
+      function dibujarConfetiRealista(x, y, rot, tam, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = color;
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetY = 2;
+        ctx.fillRect(-tam, -tam * 0.45, tam * 2, tam * 0.9);
+        ctx.restore();
+      }
+
+      function dibujarJeringaRealista(x, y, angulo, escala) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angulo);
+        ctx.scale(escala, escala);
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 4;
+
+        ctx.strokeStyle = '#d8dee9';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(46, 0);
+        ctx.lineTo(68, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = '#c93b4b';
+        ctx.fillRect(36, -4.5, 10, 9);
+
+        const cylGrad = ctx.createLinearGradient(0, -8, 0, 8);
+        cylGrad.addColorStop(0, 'rgba(255,255,255,0.72)');
+        cylGrad.addColorStop(0.45, 'rgba(215,232,242,0.35)');
+        cylGrad.addColorStop(1, 'rgba(255,255,255,0.62)');
+        ctx.fillStyle = cylGrad;
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(-16, -8, 52, 16);
+        ctx.strokeRect(-16, -8, 52, 16);
+
+        ctx.strokeStyle = 'rgba(25, 25, 25, 0.65)';
+        ctx.lineWidth = 1;
+        for (let gx = -10; gx <= 28; gx += 6) {
+          ctx.beginPath();
+          ctx.moveTo(gx, -8);
+          ctx.lineTo(gx, -2);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#e5e7eb';
+        ctx.fillRect(-34, -4, 18, 8);
+        ctx.fillStyle = '#f3f4f6';
+        ctx.fillRect(-38, -9, 4, 18);
+
+        ctx.restore();
+      }
+
+      function dibujarVasoRealista(x, y, angulo, escala, tipo) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angulo);
+        ctx.scale(escala, escala);
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
+
+        if (tipo === 'rojo') {
+          const vGrad = ctx.createLinearGradient(-18, -24, 18, 24);
+          vGrad.addColorStop(0, '#ef4444');
+          vGrad.addColorStop(0.5, '#b91c1c');
+          vGrad.addColorStop(1, '#7f1d1d');
+          ctx.fillStyle = vGrad;
+          ctx.beginPath();
+          ctx.moveTo(-19, -24);
+          ctx.lineTo(19, -24);
+          ctx.lineTo(13, 24);
+          ctx.lineTo(-13, 24);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(245, 196, 81, 0.28)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-17, -22);
+          ctx.lineTo(17, -22);
+          ctx.lineTo(12, 22);
+          ctx.lineTo(-12, 22);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      const coloresConfeti = ['#f5df8a', '#d4af37', '#ffffff', '#fda4af', '#fde047', '#f9a8d4'];
+      for (let i = 0; i < 95; i++) {
+        dibujarConfetiRealista(
+          Math.random() * w,
+          Math.random() * h,
+          Math.random() * Math.PI * 2,
+          4 + Math.random() * 5,
+          coloresConfeti[i % coloresConfeti.length]
+        );
+      }
+
+      const posicionesJeringas = [
+        [w * 0.14, h * 0.16, 0.45, 0.92],
+        [w * 0.84, h * 0.28, -0.65, 0.85],
+        [w * 0.18, h * 0.56, 1.15, 0.9],
+        [w * 0.82, h * 0.72, -0.35, 0.95],
+        [w * 0.25, h * 0.88, 0.75, 0.82]
+      ];
+      posicionesJeringas.forEach(([x, y, ang, esc]) => dibujarJeringaRealista(x, y, ang, esc));
+
+      const posicionesVasos = [
+        [w * 0.86, h * 0.12, 0.3, 0.95, 'rojo'],
+        [w * 0.12, h * 0.36, -0.4, 0.9, 'copa'],
+        [w * 0.88, h * 0.50, 0.55, 0.92, 'copa'],
+        [w * 0.15, h * 0.76, -0.25, 0.95, 'rojo'],
+        [w * 0.78, h * 0.90, 0.42, 0.88, 'copa']
+      ];
+      posicionesVasos.forEach(([x, y, ang, esc, tipo]) => dibujarVasoRealista(x, y, ang, esc, tipo));
+
+      targetEl.style.backgroundImage = `url("${canvas.toDataURL('image/png')}")`;
+    }
+
+    /* =====================================================================
+       B. INTERACCIÓN DEL SOBRE (FONDO NEGRO -> SOBRE VINO -> CARTA BEIGE)
+       ===================================================================== */
+    let mapaInicializado = false;
+    let sobreYaAbierto = false;
+
+    function abrirSobreInvitacion(evento) {
+      if (evento) {
+        evento.stopPropagation();
+      }
+      if (sobreYaAbierto) return;
+      sobreYaAbierto = true;
+
+      const sobre = document.getElementById('sobre-interactivo');
+      const intro = document.getElementById('intro-sobre');
+      const principal = document.getElementById('invitacion-principal');
+
+      if (sobre) {
+        sobre.classList.add('abierto');
+      }
+
+      setTimeout(() => {
+        if (intro) {
+          intro.classList.add('oculto');
+          intro.style.display = 'none';
+        }
+        if (principal) {
+          principal.style.display = 'block';
+          requestAnimationFrame(() => {
+            principal.classList.add('visible');
+          });
+        }
+        if (!mapaInicializado) {
+          mapaInicializado = true;
+          try {
+            inicializarMapaPalapa();
+          } catch (err) {
+            console.warn('Mapa no disponible:', err);
+          }
+        }
+      }, 450);
+    }
+
+    /* =====================================================================
+       C. MAPA REALISTA INTERACTIVO (PALAPA LA VICTORIA, VILLAHERMOSA)
+       ===================================================================== */
+    function inicializarMapaPalapa() {
+      if (typeof L === 'undefined') return;
+      const contenedorMapa = document.getElementById('mapa-palapa');
+      if (!contenedorMapa) return;
+
+      const coordsPalapa = [17.9892, -92.9475];
+      const map = L.map('mapa-palapa', {
+        center: coordsPalapa,
+        zoom: 16,
+        scrollWheelZoom: false
+      });
+
+      const capaCalles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      });
+
+      const capaSatelite = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        {
+          maxZoom: 19,
+          attribution: 'Tiles &copy; Esri'
+        }
+      );
+
+      capaCalles.addTo(map);
+
+      L.marker(coordsPalapa)
+        .addTo(map)
+        .bindPopup('<strong>Palapa La Victoria</strong><br/>Calle 20 de Noviembre, Plutarco Elías Calles, 86170 Villahermosa, Tab.')
+        .openPopup();
+
+      let esSatelite = false;
+      const btnCapa = document.getElementById('btn-cambiar-mapa');
+      if (btnCapa) {
+        btnCapa.addEventListener('click', () => {
+          if (!esSatelite) {
+            map.removeLayer(capaCalles);
+            capaSatelite.addTo(map);
+            btnCapa.textContent = 'Vista Mapa';
+            esSatelite = true;
+          } else {
+            map.removeLayer(capaSatelite);
+            capaCalles.addTo(map);
+            btnCapa.textContent = 'Vista Satélite';
+            esSatelite = false;
+          }
+        });
+      }
+
+      setTimeout(() => map.invalidateSize(), 250);
+    }
+
+    /* =====================================================================
+       D. EXPANDIR IMÁGENES AL TOCAR (LUGAR Y DRESS CODE)
+       ===================================================================== */
+    function abrirLightbox(elemento) {
+      const imgEl = elemento.querySelector('img');
+      const src = (imgEl && imgEl.complete && imgEl.naturalWidth > 0)
+        ? imgEl.src
+        : elemento.getAttribute('data-src');
+
+      if (!src) return;
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-img');
+      if (modal && modalImg) {
+        modalImg.src = src;
+        modal.classList.add('abierto');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    function cerrarLightbox(event) {
+      const modal = document.getElementById('lightbox-modal');
+      if (
+        modal &&
+        (event.target === modal || event.target.classList.contains('btn-cerrar-lightbox'))
+      ) {
+        modal.classList.remove('abierto');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    renderizarAlfombraRojaEstatica();
+  </script>
+</body>
+</html>
