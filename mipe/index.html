@@ -636,6 +636,63 @@
       align-items: center;
       justify-content: center;
     }
+
+.bloque-fecha-evento {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .fecha-destacada {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 6vw, 1.95rem);
+      font-weight: 800;
+      color: var(--acento-vino);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .subfecha-evento {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--tinta-suave);
+      margin-bottom: 18px;
+    }
+
+    .cuenta-regresiva {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .caja-tiempo {
+      background: rgba(255, 250, 240, 0.78);
+      border: 1px solid rgba(154, 119, 22, 0.45);
+      border-radius: 10px;
+      padding: 10px 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .numero-tiempo {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 5vw, 1.55rem);
+      font-weight: 700;
+      color: var(--tinta);
+      line-height: 1.1;
+    }
+
+    .etiqueta-tiempo {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tinta-suave);
+    }
+    
   </style>
 </head>
 <body>
@@ -685,6 +742,37 @@
         </div>
       </header>
 
+
+<!-- Tarjeta beige: Fecha del evento + Cuenta regresiva (9 de enero, 8:00 PM) -->
+      <section class="tarjeta-beige" aria-labelledby="titulo-fecha-evento">
+        <h2 class="titulo-seccion" id="titulo-fecha-evento">FECHA DEL EVENTO</h2>
+        <div class="divisor-dorado"></div>
+
+        <div class="bloque-fecha-evento">
+          <p class="fecha-destacada">9 DE ENERO · 8:00 PM</p>
+          <p class="subfecha-evento">Prepárate para la noche</p>
+
+          <div class="cuenta-regresiva" id="cuenta-regresiva-mipe" aria-live="polite">
+            <div class="caja-tiempo">
+              <span class="numero-tiempo" id="cr-dias">00</span>
+              <span class="etiqueta-tiempo">Días</span>
+            </div>
+            <div class="caja-tiempo">
+              <span class="numero-tiempo" id="cr-horas">00</span>
+              <span class="etiqueta-tiempo">Horas</span>
+            </div>
+            <div class="caja-tiempo">
+              <span class="numero-tiempo" id="cr-minutos">00</span>
+              <span class="etiqueta-tiempo">Min</span>
+            </div>
+            <div class="caja-tiempo">
+              <span class="numero-tiempo" id="cr-segundos">00</span>
+              <span class="etiqueta-tiempo">Seg</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      
       <!-- Carta beige principal: Mapa + Ubicación + 4 fotos (2 arriba, 2 abajo) -->
       <section class="tarjeta-beige" aria-labelledby="titulo-ubicacion">
         <h1 class="titulo-seccion" id="titulo-ubicacion">UBICACIÓN</h1>
@@ -1096,6 +1184,56 @@
     }
 
     renderizarAlfombraRojaEstatica();
+
+    /* =====================================================================
+       E. CUENTA REGRESIVA PARA EL 9 DE ENERO A LAS 8:00 PM
+       ===================================================================== */
+    function obtenerSiguienteNueveDeEnero() {
+      const ahora = new Date();
+      let anioObjetivo = ahora.getFullYear();
+      let objetivo = new Date(anioObjetivo, 0, 9, 20, 0, 0);
+
+      if (objetivo.getTime() <= ahora.getTime()) {
+        anioObjetivo += 1;
+        objetivo = new Date(anioObjetivo, 0, 9, 20, 0, 0);
+      }
+      return objetivo;
+    }
+
+    const fechaEventoMipe = obtenerSiguienteNueveDeEnero();
+
+    function actualizarCuentaRegresiva() {
+      const elDias = document.getElementById('cr-dias');
+      const elHoras = document.getElementById('cr-horas');
+      const elMinutos = document.getElementById('cr-minutos');
+      const elSegundos = document.getElementById('cr-segundos');
+      if (!elDias || !elHoras || !elMinutos || !elSegundos) return;
+
+      const diferencia = fechaEventoMipe.getTime() - Date.now();
+
+      if (diferencia <= 0) {
+        elDias.textContent = '00';
+        elHoras.textContent = '00';
+        elMinutos.textContent = '00';
+        elSegundos.textContent = '00';
+        return;
+      }
+
+      const totalSegundos = Math.floor(diferencia / 1000);
+      const dias = Math.floor(totalSegundos / 86400);
+      const horas = Math.floor((totalSegundos % 86400) / 3600);
+      const minutos = Math.floor((totalSegundos % 3600) / 60);
+      const segundos = totalSegundos % 60;
+
+      elDias.textContent = String(dias).padStart(2, '0');
+      elHoras.textContent = String(horas).padStart(2, '0');
+      elMinutos.textContent = String(minutos).padStart(2, '0');
+      elSegundos.textContent = String(segundos).padStart(2, '0');
+    }
+
+    actualizarCuentaRegresiva();
+    setInterval(actualizarCuentaRegresiva, 1000);
+    
   </script>
 </body>
 </html>
