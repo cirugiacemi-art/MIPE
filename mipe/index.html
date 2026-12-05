@@ -13,9 +13,9 @@
   <style>
     :root {
       --bg-negro: #050505;
-      --sobre-vino: #5e111e;
-      --sobre-vino-oscuro: #3b0811;
-      --sobre-vino-claro: #7d1829;
+      --sobre-azul: #145a96;
+      --sobre-azul-oscuro: #0b3963;
+      --sobre-azul-claro: #1c82b8;
       --oro: #d4af37;
       --oro-brillo: #f5df8a;
       --oro-oscuro: #9a7716;
@@ -23,7 +23,7 @@
       --carta-beige-2: #ebd9b9;
       --tinta: #241815;
       --tinta-suave: #5a463e;
-      --acento-vino: #6e1222;
+      --acento-azul: #12679e;
       --sombra-fuerte: 0 18px 42px rgba(0, 0, 0, 0.55);
     }
 
@@ -48,13 +48,13 @@
     }
 
     /* =====================================================================
-       1. PANTALLA INICIAL: FONDO NEGRO + SOBRE ROJO VINO + SELLO DORADO "M"
+       1. PANTALLA INICIAL: FONDO NEGRO + SOBRE AZUL REY/CYAN + SELLO DORADO "M"
        ===================================================================== */
     #intro-sobre {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: radial-gradient(circle at center, #141112 0%, #050505 75%);
+      background: radial-gradient(circle at center, #0d1924 0%, #050505 75%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -118,7 +118,7 @@
       font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: var(--acento-vino);
+      color: var(--acento-azul);
       margin-bottom: 4px;
     }
 
@@ -132,7 +132,7 @@
     .cuerpo-sobre {
       position: absolute;
       inset: 0;
-      background: linear-gradient(160deg, var(--sobre-vino-claro) 0%, var(--sobre-vino) 52%, var(--sobre-vino-oscuro) 100%);
+      background: linear-gradient(160deg, var(--sobre-azul-claro) 0%, var(--sobre-azul) 52%, var(--sobre-azul-oscuro) 100%);
       border-radius: 10px;
       border: 1px solid rgba(212, 175, 55, 0.35);
       overflow: hidden;
@@ -143,7 +143,7 @@
     .solapa-izq {
       position: absolute;
       inset: 0;
-      background: linear-gradient(45deg, var(--sobre-vino-oscuro) 0%, var(--sobre-vino) 100%);
+      background: linear-gradient(45deg, var(--sobre-azul-oscuro) 0%, var(--sobre-azul) 100%);
       clip-path: polygon(0 0, 54% 52%, 0 100%);
       z-index: 4;
       pointer-events: none;
@@ -152,7 +152,7 @@
     .solapa-der {
       position: absolute;
       inset: 0;
-      background: linear-gradient(-45deg, var(--sobre-vino-oscuro) 0%, var(--sobre-vino) 100%);
+      background: linear-gradient(-45deg, var(--sobre-azul-oscuro) 0%, var(--sobre-azul) 100%);
       clip-path: polygon(100% 0, 46% 52%, 100% 100%);
       z-index: 4;
       pointer-events: none;
@@ -161,7 +161,7 @@
     .solapa-inferior {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, var(--sobre-vino) 0%, var(--sobre-vino-oscuro) 100%);
+      background: linear-gradient(180deg, var(--sobre-azul) 0%, var(--sobre-azul-oscuro) 100%);
       clip-path: polygon(0 100%, 50% 44%, 100% 100%);
       border-top: 1px solid rgba(212, 175, 55, 0.25);
       z-index: 5;
@@ -174,7 +174,7 @@
       left: 0;
       right: 0;
       height: 58%;
-      background: linear-gradient(180deg, var(--sobre-vino-claro) 0%, var(--sobre-vino) 100%);
+      background: linear-gradient(180deg, var(--sobre-azul-claro) 0%, var(--sobre-azul) 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.25s;
@@ -243,7 +243,7 @@
     }
 
     /* =====================================================================
-       2. FONDO ROJO ESTÁTICO DE ALFOMBRA ROJA CON OBJETOS REALISTAS
+       2. FONDO AZUL REY/CYAN ESTÁTICO CON OBJETOS REALISTAS
        ===================================================================== */
     #invitacion-principal {
       display: none;
@@ -263,7 +263,7 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-color: #6e0815;
+      background-color: #13689e;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -309,7 +309,7 @@
       min-height: 140px;
       border: 1.5px dashed rgba(245, 223, 138, 0.65);
       border-radius: 14px;
-      background: rgba(20, 4, 8, 0.32);
+      background: rgba(6, 28, 46, 0.35);
       color: #fff3d1;
       display: flex;
       flex-direction: column;
@@ -345,7 +345,7 @@
       content: "";
       position: absolute;
       inset: 7px;
-      border: 1px solid rgba(110, 18, 34, 0.18);
+      border: 1px solid rgba(18, 103, 158, 0.2);
       border-radius: 10px;
       pointer-events: none;
     }
@@ -355,7 +355,7 @@
       font-size: clamp(1.2rem, 5.2vw, 1.55rem);
       font-weight: 700;
       text-align: center;
-      color: var(--acento-vino);
+      color: var(--acento-azul);
       letter-spacing: 0.08em;
       margin-bottom: 14px;
       position: relative;
@@ -397,7 +397,7 @@
       z-index: 1;
       border-radius: 10px;
       overflow: hidden;
-      border: 2px solid rgba(110, 18, 34, 0.35);
+      border: 2px solid rgba(18, 103, 158, 0.35);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
       margin-bottom: 18px;
     }
@@ -415,15 +415,15 @@
       gap: 8px;
       padding: 9px 12px;
       background: rgba(250, 243, 228, 0.95);
-      border-top: 1px solid rgba(110, 18, 34, 0.15);
+      border-top: 1px solid rgba(18, 103, 158, 0.16);
       font-size: 0.78rem;
     }
 
     .btn-capa-mapa,
     .btn-como-llegar {
-      border: 1px solid rgba(110, 18, 34, 0.35);
+      border: 1px solid rgba(18, 103, 158, 0.38);
       background: #fff;
-      color: var(--acento-vino);
+      color: var(--acento-azul);
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
       font-size: 0.75rem;
@@ -434,9 +434,9 @@
     }
 
     .btn-como-llegar {
-      background: var(--acento-vino);
+      background: var(--acento-azul);
       color: #fff8e7;
-      border-color: var(--acento-vino);
+      border-color: var(--acento-azul);
     }
 
     /* =====================================================================
@@ -452,7 +452,7 @@
 
     .contenedor-foto-transparente {
       background: transparent;
-      border: 1.5px dashed rgba(110, 18, 34, 0.42);
+      border: 1.5px dashed rgba(18, 103, 158, 0.45);
       border-radius: 10px;
       aspect-ratio: 4 / 3;
       overflow: hidden;
@@ -502,9 +502,9 @@
       margin-bottom: 10px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(110, 18, 34, 0.1);
-      border: 1px solid rgba(110, 18, 34, 0.3);
-      color: var(--acento-vino);
+      background: rgba(18, 103, 158, 0.12);
+      border: 1px solid rgba(18, 103, 158, 0.35);
+      color: var(--acento-azul);
       font-family: 'Cinzel', serif;
       font-size: 0.72rem;
       font-weight: 700;
@@ -539,7 +539,7 @@
       width: 96px;
       height: 112px;
       background: transparent;
-      border: 1.5px dashed rgba(110, 18, 34, 0.45);
+      border: 1.5px dashed rgba(18, 103, 158, 0.45);
       border-radius: 8px;
       overflow: hidden;
       display: flex;
@@ -579,14 +579,14 @@
       z-index: 1;
       margin-top: 22px;
       padding-top: 18px;
-      border-top: 1px solid rgba(110, 18, 34, 0.22);
+      border-top: 1px solid rgba(18, 103, 158, 0.24);
       text-align: center;
     }
 
     .frase-final-elegante {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(2.1rem, 9.5vw, 2.85rem);
-      color: var(--acento-vino);
+      color: var(--acento-azul);
       line-height: 1.25;
       font-weight: 400;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -637,7 +637,7 @@
       justify-content: center;
     }
 
-.bloque-fecha-evento {
+    .bloque-fecha-evento {
       position: relative;
       z-index: 1;
       text-align: center;
@@ -647,7 +647,7 @@
       font-family: 'Cinzel', serif;
       font-size: clamp(1.35rem, 6vw, 1.95rem);
       font-weight: 800;
-      color: var(--acento-vino);
+      color: var(--acento-azul);
       letter-spacing: 0.08em;
       margin-bottom: 4px;
     }
@@ -692,12 +692,11 @@
       letter-spacing: 0.08em;
       color: var(--tinta-suave);
     }
-    
   </style>
 </head>
 <body>
 
-  <!-- PASO 1: FONDO NEGRO + SOBRE ROJO VINO + SELLO DORADO CON "M" -->
+  <!-- PASO 1: FONDO NEGRO + SOBRE AZUL REY/CYAN + SELLO DORADO CON "M" -->
   <section id="intro-sobre" aria-label="Abrir invitación">
     <p class="instruccion-sobre">Toca el sello para abrir la carta</p>
 
@@ -721,7 +720,7 @@
     </div>
   </section>
 
-  <!-- PASO 2: FONDO ROJO ESTÁTICO DE ALFOMBRA ROJA CON OBJETOS REALISTAS -->
+  <!-- PASO 2: FONDO AZUL REY/CYAN ESTÁTICO CON OBJETOS REALISTAS -->
   <div class="alfombra-roja-fija" id="fondo-alfombra-roja" aria-hidden="true"></div>
 
   <!-- PASO 3: CONTENIDO PRINCIPAL DE LA INVITACIÓN -->
@@ -742,8 +741,7 @@
         </div>
       </header>
 
-
-<!-- Tarjeta beige: Fecha del evento + Cuenta regresiva (9 de enero, 8:00 PM) -->
+      <!-- Tarjeta beige: Fecha del evento + Cuenta regresiva (9 de enero, 8:00 PM) -->
       <section class="tarjeta-beige" aria-labelledby="titulo-fecha-evento">
         <h2 class="titulo-seccion" id="titulo-fecha-evento">FECHA DEL EVENTO</h2>
         <div class="divisor-dorado"></div>
@@ -772,7 +770,7 @@
           </div>
         </div>
       </section>
-      
+
       <!-- Carta beige principal: Mapa + Ubicación + 4 fotos (2 arriba, 2 abajo) -->
       <section class="tarjeta-beige" aria-labelledby="titulo-ubicacion">
         <h1 class="titulo-seccion" id="titulo-ubicacion">UBICACIÓN</h1>
@@ -894,7 +892,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     /* =====================================================================
-       A. GENERADOR DE FONDO ROJO ESTÁTICO CON JERINGAS, VASOS Y CONFETI
+       A. GENERADOR DE FONDO AZUL REY/CYAN ESTÁTICO CON JERINGAS, VASOS Y CONFETI
        ===================================================================== */
     function renderizarAlfombraRojaEstatica() {
       const targetEl = document.getElementById('fondo-alfombra-roja');
@@ -908,16 +906,16 @@
       const ctx = canvas.getContext('2d');
 
       const grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
-      grad.addColorStop(0, '#930c1d');
-      grad.addColorStop(0.55, '#6d0714');
-      grad.addColorStop(1, '#44030b');
+      grad.addColorStop(0, '#1d82ba');
+      grad.addColorStop(0.55, '#136096');
+      grad.addColorStop(1, '#0c3e66');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
       for (let i = 0; i < 4500; i++) {
         const x = Math.random() * w;
         const y = Math.random() * h;
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 160, 175, 0.035)' : 'rgba(20, 0, 4, 0.08)';
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(185, 242, 255, 0.04)' : 'rgba(4, 18, 32, 0.08)';
         ctx.fillRect(x, y, 2, 1);
       }
 
@@ -949,7 +947,7 @@
         ctx.lineTo(68, 0);
         ctx.stroke();
 
-        ctx.fillStyle = '#c93b4b';
+        ctx.fillStyle = '#22d3ee';
         ctx.fillRect(36, -4.5, 10, 9);
 
         const cylGrad = ctx.createLinearGradient(0, -8, 0, 8);
@@ -988,11 +986,11 @@
         ctx.shadowBlur = 10;
         ctx.shadowOffsetY = 5;
 
-        if (tipo === 'rojo') {
+        if (tipo === 'azul') {
           const vGrad = ctx.createLinearGradient(-18, -24, 18, 24);
-          vGrad.addColorStop(0, '#ef4444');
-          vGrad.addColorStop(0.5, '#b91c1c');
-          vGrad.addColorStop(1, '#7f1d1d');
+          vGrad.addColorStop(0, '#22d3ee');
+          vGrad.addColorStop(0.5, '#1d6fd8');
+          vGrad.addColorStop(1, '#114187');
           ctx.fillStyle = vGrad;
           ctx.beginPath();
           ctx.moveTo(-19, -24);
@@ -1022,7 +1020,7 @@
         ctx.restore();
       }
 
-      const coloresConfeti = ['#f5df8a', '#d4af37', '#ffffff', '#fda4af', '#fde047', '#f9a8d4'];
+      const coloresConfeti = ['#f5df8a', '#d4af37', '#ffffff', '#67e8f9', '#fde047', '#93c5fd'];
       for (let i = 0; i < 95; i++) {
         dibujarConfetiRealista(
           Math.random() * w,
@@ -1043,10 +1041,10 @@
       posicionesJeringas.forEach(([x, y, ang, esc]) => dibujarJeringaRealista(x, y, ang, esc));
 
       const posicionesVasos = [
-        [w * 0.86, h * 0.12, 0.3, 0.95, 'rojo'],
+        [w * 0.86, h * 0.12, 0.3, 0.95, 'azul'],
         [w * 0.12, h * 0.36, -0.4, 0.9, 'copa'],
         [w * 0.88, h * 0.50, 0.55, 0.92, 'copa'],
-        [w * 0.15, h * 0.76, -0.25, 0.95, 'rojo'],
+        [w * 0.15, h * 0.76, -0.25, 0.95, 'azul'],
         [w * 0.78, h * 0.90, 0.42, 0.88, 'copa']
       ];
       posicionesVasos.forEach(([x, y, ang, esc, tipo]) => dibujarVasoRealista(x, y, ang, esc, tipo));
@@ -1055,7 +1053,7 @@
     }
 
     /* =====================================================================
-       B. INTERACCIÓN DEL SOBRE (FONDO NEGRO -> SOBRE VINO -> CARTA BEIGE)
+       B. INTERACCIÓN DEL SOBRE (FONDO NEGRO -> SOBRE AZUL -> CARTA BEIGE)
        ===================================================================== */
     let mapaInicializado = false;
     let sobreYaAbierto = false;
@@ -1233,7 +1231,6 @@
 
     actualizarCuentaRegresiva();
     setInterval(actualizarCuentaRegresiva, 1000);
-    
   </script>
 </body>
 </html>
